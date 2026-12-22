@@ -10,15 +10,27 @@ upstream:
   timeout_sec: 120
 
 # 별칭 → 실제 모델 ID, 가격, 지원 기능
-# price_per_1m: 100만 토큰당 USD. 공식 가격표를 확인한 뒤 채운다 (비어 있으면 비용은 기록하지 않음).
+# price_per_1m: 100만 토큰당 USD, 유료 등급(Standard) 기준.
+#   출처: https://aistudio.google.com/docs/pricing (2026-12-22 확인). output은 생각 토큰 포함.
+#   cached: 컨텍스트 캐시로 읽은 입력 토큰 단가 (캐시 보관료는 제외).
+#   무료 등급 키로 호출하면 실제 청구액은 0이고, 여기 값은 "유료였다면" 비용이다.
 models:
   flash-lite:
     id: gemini-3.5-flash-lite
-    price_per_1m: {input: null, output: null}
+    price_per_1m: {input: 0.30, output: 2.50, cached: 0.03}
     supports: [tools, json_schema]
   flash:
-    id: gemini-3-flash-preview
-    price_per_1m: {input: null, output: null}
+    id: gemini-3-flash-preview   # 가격표 설명: legacy Flash 모델
+    price_per_1m: {input: 0.50, output: 3.00, cached: 0.05}
+    supports: [tools, json_schema]
+  # 아래는 비교 실험 후보 (아직 어느 작업에도 배정하지 않음)
+  flash-lite-3.1:
+    id: gemini-3.1-flash-lite     # 가격표 설명: cost-efficient, high-volume agentic tasks
+    price_per_1m: {input: 0.25, output: 1.50, cached: 0.025}
+    supports: [tools, json_schema]
+  flash-3.8:
+    id: gemini-3.8-flash          # 가격표 설명: most intelligent Flash model
+    price_per_1m: {input: 0.75, output: 3.75, cached: 0.075}   # 2027-01-01부터 1.50 / 7.50 / 0.15
     supports: [tools, json_schema]
 
 # 작업 → 쓸 모델. 어떤 키가 어떤 작업인지는 keys.local.yaml 에서 정한다.

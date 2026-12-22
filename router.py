@@ -207,8 +207,11 @@ def cost_of(usage, model_cfg):
     pin, pout = price.get("input"), price.get("output")
     if pin is None or pout is None or usage.get("prompt_tokens") is None:
         return None
-    out = (usage.get("output_tokens") or 0) + (usage.get("thought_tokens") or 0)
-    return round((usage["prompt_tokens"] * pin + out * pout) / 1_000_000, 6)
+    pcache = price.get("cached", pin)
+    cached = usage.get("cached_tokens") or 0  # promptTokenCount에 포함된 캐시 읽기분
+    fresh = max(usage["prompt_tokens"] - cached, 0)
+    out = (usage.get("output_tokens") or 0) + (usage.get("thought_tokens") or 0)  # 생각 토큰은 출력 단가
+    return round((fresh * pin + cached * pcache + out * pout) / 1_000_000, 8)
 
 
 _log_lock = threading.Lock()
