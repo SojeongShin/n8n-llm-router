@@ -1,0 +1,6 @@
+.env
+keys.local.yaml
+logs/
+probe/requests.jsonl
+__pycache__/
+.DS_Store

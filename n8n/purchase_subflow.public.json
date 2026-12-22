@@ -1,0 +1,1743 @@
+{
+  "name": "구매 서브 (공개용 사본)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        736,
+        672
+      ],
+      "id": "efe20a1d-1a3b-47c8-824b-c6b1f751cc12",
+      "name": "구매 워크플로우 시작"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 101,
+          "mode": "list",
+          "cachedResultName": "raw_models",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=101"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        0
+      ],
+      "id": "235f3c07-33b4-474f-b555-aef9dce785b9",
+      "name": "raw_models",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 102,
+          "mode": "list",
+          "cachedResultName": "raw_production_plan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=102"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        192
+      ],
+      "id": "ce7e06da-f6ea-4f6b-98f5-d1fbf7fdf452",
+      "name": "raw_production_plan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 103,
+          "mode": "list",
+          "cachedResultName": "raw_bom",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=103"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        384
+      ],
+      "id": "f6eaddca-867d-4d13-99eb-c44bf8f29c6b",
+      "name": "raw_bom",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 104,
+          "mode": "list",
+          "cachedResultName": "raw_parts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=104"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        576
+      ],
+      "id": "1a092189-146a-4077-a8c2-6ec36f66d50a",
+      "name": "raw_parts",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 105,
+          "mode": "list",
+          "cachedResultName": "raw_inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=105"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        768
+      ],
+      "id": "1d7c15e5-aaca-4f2e-af9a-0c12b7d0b114",
+      "name": "raw_inventory",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 106,
+          "mode": "list",
+          "cachedResultName": "raw_open_orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=106"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        960
+      ],
+      "id": "e18a48fc-2905-40ed-b1ae-cc3d5acf2a72",
+      "name": "raw_open_orders",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "주제B_데이터",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "raw_manifest",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        1152
+      ],
+      "id": "f6ee4f71-7d12-462f-9bdd-3fbd819f4cea",
+      "name": "raw_manifest",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 8
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1408,
+        576
+      ],
+      "id": "2e535cc2-3c40-4571-92af-640f1407ab50",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "models",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        0
+      ],
+      "id": "fe5fb413-6228-4b00-8fb3-88aac8e11415",
+      "name": "models"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "production_plan",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        192
+      ],
+      "id": "3c933a31-b956-454e-803b-6dbe2f1ff966",
+      "name": "production_plan"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "bom",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        384
+      ],
+      "id": "ef73e018-81e3-4fdf-a3d3-9f5c43cabd21",
+      "name": "bom"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "parts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        576
+      ],
+      "id": "2d35b91e-7bc0-435e-af57-835b547e8537",
+      "name": "parts"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "inventory",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        768
+      ],
+      "id": "4d0f18e5-9793-4401-8fa0-e825ff338fe0",
+      "name": "inventory"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "open_orders",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        960
+      ],
+      "id": "abe18354-f28f-4a52-ad9c-bfede94f3156",
+      "name": "open_orders"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "manifest",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        1152
+      ],
+      "id": "120eb232-333e-4a79-8cc7-c5fcaea1e2a3",
+      "name": "manifest"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [01 입력 정리] Run Once for All Items\n// Merge로 들어온 표들을 묶음(envelope) 하나로 만든다. 원본(data)은 그대로 두고, 파생 값은 새 필드에 쓴다.\n// ── 설정값: 앞 노드([사용자 설정])에서 { settings: {...} } 로 받는다. 빠진 값만 아래 기본값으로 채운다 ──\nconst DEFAULTS = {\n  // 데이터에서 읽는 값: null이면 데이터에서 자동\n  baseDate: null,             // 기준일. 자동 = 재고의 가장 최근 실사일\n  planStart: null,            // 계획 첫 주. 자동 = 생산계획의 첫 주\n  planWeeks: null,            // 계획 주 수. 자동 = 생산계획의 주 개수\n  // 정책 값: 사용자가 정한다\n  serviceMonths: 12,          // 수리용: 단종 후 몇 개월 사용량을 보관할지\n  riskAmount: 100000000,      // 이 금액 이상이면 상위 보고\n  risk: {                     // 위험 등급 계산 기준 (09 위험 등급)\n    amountHigh: 100000000, amountMid: 10000000,   // 금액 점수 2점 / 1점 기준\n    urgentDays: 7, soonDays: 14,                   // 시급성 2점 / 1점 기준 (입고까지 남은 일수)\n    levelHigh: 4, levelMid: 2,                     // 합계 점수: 상 / 중 경계\n  },\n  lowPriceLimit: 1000,        // 이 단가 미만을 '저가 부품'으로 본다\n  serviceLevelZ: 1.65,        // 과다 발주 판단 1단계: 안전재고 서비스 수준 (1.65 = 95%)\n  outlierK: 1.5,              // 과다 발주 판단 2단계: 이상치 기준선 = Q3 + k × (Q3 − Q1)\n  staleDays: 30,              // 실사 후 기준일까지 이만큼 지나면 신뢰도 낮음\n  useSubstitutes: true,       // 05: 등록된 대체 관계(단종 부품 → 현행 부품)만큼 손실에서 뺀다\n  runSubstituteReview: true,  // 메인: 대체 미등록 단종 전용 부품이 있으면 대체부품 서브를 돌린다\n};\nconst userSettings = $input.all().map(i => i.json.settings).find(v => v && typeof v === 'object') ?? {};\nconst SETTINGS = { ...DEFAULTS, ...userSettings, risk: { ...DEFAULTS.risk, ...(userSettings.risk ?? {}) } };\nconst fromUser = [...Object.keys(userSettings).filter(k => k !== 'risk'), ...Object.keys(userSettings.risk ?? {}).map(k => 'risk.' + k)];\n// 설정값 검사: 잘못 들어오면 계산 전에 멈춘다\n{\n  const e = [], r = SETTINGS.risk, isDate = v => v === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(String(v));\n  for (const k of ['baseDate', 'planStart']) if (!isDate(SETTINGS[k])) e.push(`${k}는 YYYY-MM-DD 또는 null`);\n  for (const k of ['serviceMonths', 'riskAmount', 'lowPriceLimit', 'outlierK', 'staleDays'])\n    if (!(typeof SETTINGS[k] === 'number' && SETTINGS[k] >= 0)) e.push(`${k}는 0 이상 숫자`);\n  if (!(typeof SETTINGS.serviceLevelZ === 'number' && SETTINGS.serviceLevelZ > 0)) e.push('serviceLevelZ는 0보다 큰 숫자');\n  for (const k of ['useSubstitutes', 'runSubstituteReview']) if (typeof SETTINGS[k] !== 'boolean') e.push(`${k}는 true 또는 false`);\n  if (!(r.amountHigh > r.amountMid)) e.push('risk.amountHigh > risk.amountMid 이어야 함');\n  if (!(r.urgentDays < r.soonDays)) e.push('risk.urgentDays < risk.soonDays 이어야 함');\n  if (!(r.levelHigh > r.levelMid)) e.push('risk.levelHigh > risk.levelMid 이어야 함');\n  if (e.length) throw new Error('[01] 설정값 오류: ' + e.join(' / '));\n}\nconst TABLES = ['models','production_plan','bom','parts','inventory','open_orders'];\nconst strip = rows => rows.map(({ row_number, ...r }) => r);\n// 표 이름표에 의존하지 않고 '열 이름'으로 어느 표인지 알아낸다 (Aggregate 필드 이름이 data여도 된다)\nconst SIGNATURE = {\n  models:             ['model_no', 'status', 'successor_model'],\n  production_plan:    ['week_start', 'model_no', 'plan_qty'],\n  bom:                ['model_no', 'part_no', 'qty_per_unit'],\n  parts:              ['part_no', 'unit_price', 'moq'],\n  inventory:          ['part_no', 'on_hand_qty', 'as_of_date'],\n  open_orders:        ['po_no', 'part_no', 'order_qty'],\n  fb_inventory_count: ['part_no', 'counted_qty'],\n  manifest:           ['file', 'rows', 'sha256'],\n};\nconst identify = rows => {\n  const keys = new Set(Object.keys(rows[0] ?? {}));\n  return Object.keys(SIGNATURE).find(t => SIGNATURE[t].every(c => keys.has(c)));\n};\nconst got = {}, received = [];\nfor (const { json: x } of $input.all()) {\n  for (const [field, val] of Object.entries(x)) {\n    if (!Array.isArray(val) || !val.length || typeof val[0] !== 'object') continue;\n    const t = identify(val);\n    received.push(`${field}(${val.length}행 → ${t ?? '알 수 없음'})`);\n    if (t) got[t] = strip(val);\n  }\n}\nconst missing = TABLES.filter(k => !got[k]);\nif (missing.length) throw new Error(`[01] 표가 없습니다: ${missing.join(', ')}. 받은 입력: ${received.join(', ') || '없음'}. Merge가 Append인지, Aggregate가 모두 Merge에 연결됐는지 확인하세요.`);\nif (got.manifest) for (const k of TABLES) {\n  const exp = Number(got.manifest.find(m => m.file === `raw_${k}.csv`)?.rows);\n  if (exp !== got[k].length) throw new Error(`[01] raw_${k} 행 수 불일치: 기대 ${exp}, 실제 ${got[k].length}`);\n}\n// ── 데이터에서 날짜·기간 읽기 ──\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst dayDiff = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);\nconst weeks = [...new Set(got.production_plan.map(r => S(r.week_start)))].sort();\nconst latestCount = got.inventory.map(r => S(r.as_of_date)).filter(Boolean).sort().pop();\nconst derived = { baseDate: latestCount, planStart: weeks[0], planWeeks: weeks.length };\nconst params = { ...SETTINGS };\nconst source = {};\nfor (const k of Object.keys(derived)) {\n  source[k] = SETTINGS[k] === null ? '자동' : '설정값';\n  if (SETTINGS[k] === null) params[k] = derived[k];\n}\n// ── 데이터가 스스로 일관적인지 검증 (고정값과 비교하지 않는다) ──\nconst bad = [];\nweeks.slice(1).forEach((w, i) => { if (dayDiff(weeks[i], w) !== 7) bad.push(`${weeks[i]} → ${w} 간격 ${dayDiff(weeks[i], w)}일`); });\nif (bad.length) throw new Error(`[01] 생산계획 주 간격이 7일이 아님: ${bad.slice(0, 3).join(', ')}`);\nconst modelWeeks = {};\nfor (const r of got.production_plan) (modelWeeks[S(r.model_no)] ??= new Set()).add(S(r.week_start));\nconst partial = Object.entries(modelWeeks).filter(([, ws]) => ws.size !== weeks.length).map(([m, ws]) => `${m}(${ws.size}주)`);\nif (partial.length) throw new Error(`[01] 모델마다 계획 주가 다름: ${partial.join(', ')} / 전체 ${weeks.length}주`);\nif (source.planStart === '설정값' && params.planStart !== weeks[0] || source.planWeeks === '설정값' && params.planWeeks !== weeks.length)\n  throw new Error(`[01] 설정한 계획 기간과 데이터가 다름: 데이터 ${weeks[0]}부터 ${weeks.length}주`);\nconst issues = [];\nconst gap = dayDiff(params.baseDate, params.planStart);\nif (gap < 0 || gap > 7) issues.push({ code: 'BASE_PLAN_GAP', key: 'baseDate', detail: `기준일 ${params.baseDate}과 계획 첫 주 ${params.planStart} 사이가 ${gap}일 (보통 0~7일)` });\nfor (const o of got.open_orders) if (S(o.due_date) && dayDiff(params.baseDate, S(o.due_date)) < 0)\n  issues.push({ code: 'ORDER_PAST_DUE', key: S(o.po_no), detail: `입고 예정일 ${S(o.due_date)}이 기준일 ${params.baseDate}보다 이름 (이미 입고됐는지 확인)` });\n// 인사이트: 미입고 47건은 확정 발주로 정의 (원본은 그대로, 사용할 주문 목록에 상태를 붙인다)\nconst orders_used = got.open_orders.map(o => ({ ...o, order_status: '확정', status_basis: '팀 결정 A02: 미입고 전부 확정 발주' }));\n\nreturn [{ json: {\n  run_id: 'run-' + $now.toFormat('yyyyMMdd-HHmmss'),\n  params,                    // 날짜 계산은 실행 시각이 아니라 baseDate 기준\n  data: Object.fromEntries(TABLES.map(k => [k, got[k]])),\n  fb: { inventory_count: got.fb_inventory_count ?? [] },\n  orders_used,\n  issues,\n  log: [{ step: '01 입력 정리', at: $now.toISO(), base_date: `${params.baseDate} (${source.baseDate})`,\n    plan: `${params.planStart}부터 ${params.planWeeks}주 (${source.planStart})`, plan_end: weeks.at(-1), warnings: issues.length,\n    settings_from_user: fromUser.length ? fromUser : '없음 (전부 기본값)', counts: Object.fromEntries(TABLES.map(k => [k, got[k].length])), manifest_checked: !!got.manifest }],\n}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1632,
+        672
+      ],
+      "id": "ca92da0f-a22e-4105-8ca3-0f89e999f915",
+      "name": "01_입력정리.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [00 사용자 설정 (더미)] 지금은 더미 값. 나중에 이 노드만 폼 입력·설정 시트로 바꾼다.\n// 넣지 않은 항목은 01 입력 정리의 기본값이 쓰인다.\nreturn [{ json: { settings: {\n  baseDate: null,              // 기준일 (null = 데이터에서 자동, 예: '2026-11-27')\n  serviceMonths: 12,           // 수리용 보관 개월 수\n  riskAmount: 100000000,       // 상위 보고 금액\n  risk: {\n    amountHigh: 100000000,     // 금액 점수 2점 기준\n    amountMid: 10000000,       // 금액 점수 1점 기준\n    urgentDays: 7,             // 시급성 2점: 입고까지 남은 일수\n    soonDays: 14,              // 시급성 1점\n    levelHigh: 4,              // 상 등급 최소 점수\n    levelMid: 2,               // 중 등급 최소 점수\n  },\n  lowPriceLimit: 1000,         // 저가 부품 단가 기준 (원)\n  serviceLevelZ: 1.65,         // 서비스 수준 z (1.65 = 95%, 2.33 = 99%) → 근거 있는 안전재고 크기\n  outlierK: 1.5,               // 이상치 배수 k (1.5 = 통계 관례, 클수록 덜 걸림)\n  // 혼자 실행할 때 Teams 카드를 받을 Power Automate 웹후크 주소 (생산 팀원과 같은 채널)\n  teams_url: 'https://YOUR_TEAMS_WEBHOOK_URL',\n  staleDays: 30,               // 실사 신뢰 기준 일수\n  useSubstitutes: true,        // 대체 관계만큼 손실에서 빼기 (false = 대체 무시하고 계산)\n  runSubstituteReview: true,   // 대체 미등록 단종 전용 부품이 있으면 대체부품 서브 실행 (메인)\n}}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        1344
+      ],
+      "id": "d024e939-00c1-44b9-992d-75046b3f87b3",
+      "name": "00_사용자설정_더미.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [02 데이터 점검] 이상만 찾아 issues에 기록한다. 계산·수정은 하지 않는다.\nconst env = $input.first().json;\nconst { data } = env;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst N = v => S(v) === '' ? 0 : Number(v);\nconst issues = [];\nfor (const m of data.models) {\n  const no = S(m.model_no);\n  const plan = data.production_plan.filter(r => S(r.model_no) === no).sort((a, b) => S(a.week_start) < S(b.week_start) ? -1 : 1);\n  if (!S(m.eol_date) && S(m.successor_model) && plan.some(r => N(r.plan_qty) > 0) && N(plan.at(-1)?.plan_qty) === 0)\n    issues.push({ code: 'EOL_MISSING', key: no, detail: `단종일 없음, 후속 ${S(m.successor_model)}, 생산계획이 0으로 끝남` });\n  if (!data.bom.some(b => S(b.model_no) === no))\n    issues.push({ code: 'BOM_MISSING', key: no, detail: `BOM 행 없음 (상태 ${S(m.status)}) → 신모델은 정상으로 처리 (A03)` });\n}\nfor (const o of data.open_orders) if (!data.parts.some(p => S(p.part_no) === S(o.part_no)))\n  issues.push({ code: 'ORDER_UNKNOWN_PART', key: S(o.po_no), detail: `부품 마스터에 없는 ${S(o.part_no)}` });\nconst byCode = issues.reduce((a, i) => (a[i.code] = (a[i.code] ?? 0) + 1, a), {});\nreturn [{ json: { ...env, issues: [...env.issues, ...issues],\n  log: [...env.log, { step: '02 데이터 점검', at: $now.toISO(), issues: byCode }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        672
+      ],
+      "id": "cb0fd25d-b2e4-4c12-a574-8d2ead0204b7",
+      "name": "02_데이터점검.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [03 인사이트: 오래된 실사 데이터는 신뢰하기 어려움]\n// → 실사일이 오래된 품목에 신뢰도 플래그를 달고, 담당자에게 재고 확인을 요청한다.\n//   담당자가 fb_inventory_count에 실사 수량을 넣으면 그 값을 쓰고 플래그를 해제한다.\nconst env = $input.first().json;\nconst { data, params } = env;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst days = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);\nconst latest = data.inventory.map(r => S(r.as_of_date)).sort().pop();\nconst base = params.baseDate;   // 기준일 2026-11-27\nconst counted = {};\nfor (const r of env.fb.inventory_count) if (S(r.counted_qty) !== '') counted[S(r.part_no)] = r;\n\nconst inventory_used = data.inventory.map(r => {\n  const pn = S(r.part_no), c = counted[pn], age = days(S(r.as_of_date), base);\n  const stale = age >= params.staleDays;\n  return {\n    part_no: pn,\n    on_hand_qty: c ? Number(c.counted_qty) : Number(r.on_hand_qty),\n    as_of_date: c ? (S(c.counted_date) || S(r.as_of_date)) : S(r.as_of_date),\n    source: c ? '실사 업데이트' : '원본',\n    days_since_count: c ? 0 : age,\n    reliable: !!c || !stale,\n  };\n});\nconst stock_check_requests = inventory_used.filter(r => !r.reliable).map(r => ({\n  part_no: r.part_no, recorded_qty: r.on_hand_qty, recorded_date: r.as_of_date,\n  reason: `실사 후 기준일(${base})까지 ${r.days_since_count}일 지남 (기준 ${params.staleDays}일)`,\n  related_orders: env.orders_used.filter(o => S(o.part_no) === r.part_no).map(o => S(o.po_no)),\n  action: 'fb_inventory_count에 실사 수량 입력',\n}));\nconst issues = stock_check_requests.map(r => ({ code: 'STALE_COUNT', key: r.part_no, detail: r.reason }));\nreturn [{ json: { ...env, inventory_used, stock_check_requests, issues: [...env.issues, ...issues],\n  log: [...env.log, { step: '03 실사 신뢰도', at: $now.toISO(), latest_count_date: latest,\n    base_date: base, applied_feedback: Object.keys(counted), unreliable: stock_check_requests.map(r => r.part_no) }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2304,
+        672
+      ],
+      "id": "b4234aaa-6e0c-42a7-8982-7791403e9732",
+      "name": "03_인사이트_실사신뢰도.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [04 단종 대상·소요량] 단종 대상 모델, 부품별 전용 여부, 앞으로 쓸 양, 주차별 사용량, 수리용 보관량\nconst env = $input.first().json;\nconst { data, params } = env;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst N = v => S(v) === '' ? 0 : Number(v);\nconst eolMissing = new Set(env.issues.filter(i => i.code === 'EOL_MISSING').map(i => i.key));\nconst weeks = [...new Set(data.production_plan.map(r => S(r.week_start)))].sort();\nconst plan = {};\nfor (const r of data.production_plan) (plan[S(r.model_no)] ??= Object.fromEntries(weeks.map(w => [w, 0])))[S(r.week_start)] = N(r.plan_qty);\n\nconst models = data.models.map(m => {\n  const no = S(m.model_no), p = weeks.map(w => plan[no]?.[w] ?? 0);\n  const lastPos = p.map((q, i) => q > 0 ? i : -1).filter(i => i >= 0).pop();\n  const firstZero = lastPos !== undefined && lastPos < weeks.length - 1 ? weeks[lastPos + 1] : '';\n  if (S(m.status) === '단종 예정') return { model_no: no, eol_date_used: S(m.eol_date), eol_source: '원본', is_target: true };\n  if (eolMissing.has(no)) return { model_no: no, eol_date_used: firstZero, eol_source: '추정: 생산계획 0 시작 주 (A01)', is_target: true };\n  return { model_no: no, eol_date_used: '', eol_source: '해당 없음', is_target: false };\n});\nconst targets = new Set(models.filter(m => m.is_target).map(m => m.model_no));\n\nconst usage = data.parts.map(p => {\n  const pn = S(p.part_no), lines = data.bom.filter(b => S(b.part_no) === pn);\n  const usedBy = [...new Set(lines.map(b => S(b.model_no)))].sort();\n  const weekly = weeks.map(w => lines.reduce((s, b) => s + (plan[S(b.model_no)]?.[w] ?? 0) * N(b.qty_per_unit), 0));\n  return { part_no: pn, part_name: S(p.part_name), used_by_models: usedBy.join('|'),\n    is_dedicated: usedBy.length > 0 && usedBy.every(m => targets.has(m)),\n    weekly_use: weekly, future_use_qty: weekly.reduce((a, b) => a + b, 0),\n    service_keep_qty: N(p.service_usage_monthly) * params.serviceMonths,\n    unit_price: N(p.unit_price), moq: N(p.moq), lead_time_days: N(p.lead_time_days) };\n});\nreturn [{ json: { ...env, weeks, models, usage,\n  log: [...env.log, { step: '04 단종 대상·소요량', at: $now.toISO(), targets: [...targets],\n    estimated_eol: models.filter(m => m.eol_source.startsWith('추정')).map(m => m.model_no), dedicated: usage.filter(u => u.is_dedicated).length }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        672
+      ],
+      "id": "5d6651aa-2493-495e-85c8-51b1f64b34f9",
+      "name": "04_단종소요량.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [05 잔여·손실 산정] 강제 로직\n// 잔여량 = 재고 + 들어올 주문 − 앞으로 쓸 양 / 커버리지율 = (재고 + 주문) ÷ (앞으로 쓸 양 + 수리용)\n// 남는 양(대체 전) = 재고 + 주문 − (앞으로 쓸 양 + 수리용)   (전용 부품만, 0 미만이면 0)\n// 대체 사용량 = min(남는 양, 대체 대상 현행 부품의 앞으로 쓸 양 중 아직 배정 안 된 양)\n// 손실 수량 = 남는 양 − 대체 사용량 / 손실 금액 = 손실 수량 × 단가\n// 대체 관계: 메인이 넘긴 substitutes(R&D_parts, 설계팀 답 반영본) → 없으면 raw_parts.substitute_for\nconst env = $input.first().json;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst N = v => S(v) === '' ? 0 : Number(v);\nconst inv = Object.fromEntries(env.inventory_used.map(r => [r.part_no, r]));\nconst openQty = {};\nfor (const o of env.orders_used) openQty[S(o.part_no)] = (openQty[S(o.part_no)] ?? 0) + N(o.order_qty);\n\nconst parts = env.usage.map(u => {\n  const i = inv[u.part_no] ?? { on_hand_qty: 0, reliable: false, source: '없음', as_of_date: '' };\n  const open = openQty[u.part_no] ?? 0, need = u.future_use_qty + u.service_keep_qty, supply = i.on_hand_qty + open;\n  const excess = u.is_dedicated ? Math.max(0, supply - need) : 0;\n  const excessOnHand = u.is_dedicated ? Math.max(0, i.on_hand_qty - need) : 0;\n  const { weekly_use, ...rest } = u;\n  return { ...rest, on_hand_qty_used: i.on_hand_qty, on_hand_source: i.source, inv_reliable: i.reliable,\n    open_order_qty: open, remaining_qty: supply - u.future_use_qty,\n    coverage_ratio: need ? Math.round(supply / need * 1000) / 1000 : null,\n    excess_before_substitute_qty: excess, substitute_use_qty: 0, substitute_to: [],\n    excess_qty: excess, excess_open_order_qty: excess - excessOnHand, excess_on_hand_qty: excessOnHand,\n    loss_before_substitute: excess * u.unit_price,\n    loss_amount: excess * u.unit_price, excess_on_hand_amount: excessOnHand * u.unit_price };\n});\n\n// ── 대체 사용 반영 ──\nconst useSub = env.params.useSubstitutes !== false;\nconst fromRaw = () => (env.data.parts ?? []).flatMap(p => S(p.substitute_for).split(/[|,;\\s]+/).filter(Boolean)\n  .map(to => ({ from: S(p.part_no), to, source: 'raw_parts' })));\nconst subList = !useSub ? [] : (Array.isArray(env.substitutes) ? env.substitutes : fromRaw());\nconst byNo = Object.fromEntries(parts.map(p => [p.part_no, p]));\nconst left = {};                         // 현행 부품별 아직 배정 안 된 계획 수요\nconst applied = [], skipped = [];\n// 손실이 큰 단종 부품부터 현행 수요를 배정한다 (같은 현행 부품을 여러 단종 부품이 나눠 쓸 때)\nconst order = [...subList].sort((a, b) => (byNo[b.from]?.loss_amount ?? 0) - (byNo[a.from]?.loss_amount ?? 0));\nfor (const s of order) {\n  const f = byNo[s.from], t = byNo[s.to];\n  const why = !f ? `${s.from}: 부품 목록에 없음` : !t ? `${s.to}: 부품 목록에 없음`\n    : !f.is_dedicated ? `${s.from}: 단종 전용 부품 아님` : t.is_dedicated ? `${s.to}: 대체 대상도 단종 전용`\n    : f.excess_qty <= 0 ? `${s.from}: 남는 양 없음` : '';\n  if (why) { skipped.push({ from: s.from, to: s.to, reason: why }); continue; }\n  left[t.part_no] ??= t.future_use_qty;\n  const qty = Math.min(f.excess_qty, left[t.part_no]);\n  if (qty <= 0) { skipped.push({ from: s.from, to: s.to, reason: `${s.to}: 계획 수요가 다른 단종 부품에 모두 배정됨` }); continue; }\n  left[t.part_no] -= qty;\n  // 재고 → 들어올 주문 순서로 먼저 쓴다 (이미 가진 것부터 소진)\n  const fromHand = Math.min(qty, f.excess_on_hand_qty), fromOpen = qty - fromHand;\n  f.excess_on_hand_qty -= fromHand; f.excess_open_order_qty -= fromOpen; f.excess_qty -= qty;\n  f.substitute_use_qty += qty; f.substitute_to.push({ to: t.part_no, qty });\n  f.loss_amount = f.excess_qty * f.unit_price; f.excess_on_hand_amount = f.excess_on_hand_qty * f.unit_price;\n  applied.push({ from: f.part_no, to: t.part_no, qty, saving: qty * f.unit_price, source: s.source ?? '' });\n}\n\nconst ded = parts.filter(p => p.is_dedicated), sum = k => ded.reduce((s, p) => s + p[k], 0);\nconst summary = { total_loss: sum('loss_amount'), excess_on_hand_amount: sum('excess_on_hand_amount'),\n  open_order_loss: sum('loss_amount') - sum('excess_on_hand_amount'), dedicated_parts: ded.length,\n  loss_before_substitute: sum('loss_before_substitute'), substitute_saving: sum('loss_before_substitute') - sum('loss_amount'),\n  substitutes_applied: applied.length };\nreturn [{ json: { ...env, parts, summary, substitute_applied: applied, substitute_skipped: skipped,\n  log: [...env.log, { step: '05 잔여·손실 산정', at: $now.toISO(), ...summary,\n    substitute_source: !useSub ? '사용 안 함 (useSubstitutes=false)' : Array.isArray(env.substitutes) ? '메인 R&D_parts' : 'raw_parts',\n    substitute_applied: applied, substitute_skipped: skipped }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        672
+      ],
+      "id": "d2853e40-f5ad-4b5d-87f1-caeaad7096e1",
+      "name": "05_잔여손실.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [06 인사이트: 저가·고가 부품의 여유율 차이 → 과다 발주 패턴]  Run Once for All Items\n// 고정 기준(예: 50%) 대신 두 단계 수식으로 판단한다.\n//   1단계 근거 있는 여유율 = (안전재고 + MOQ) ÷ 필요량\n//         안전재고 = z × 주간 사용량 표준편차 × √(리드타임 주수)     ← z = serviceLevelZ\n//         초과 여유율 = 실제 여유율 − 근거 있는 여유율\n//   2단계 과다 발주 기준선 = Q3 + k × (Q3 − Q1)                         ← 전용 부품들의 초과 여유율 분포, k = outlierK\n//         초과 여유율 > 기준선 이면 과다 발주 패턴\n// 한계: 표준편차는 실제 출고 이력이 아니라 생산계획의 주별 변동으로 계산한다.\nconst env = $input.first().json;\nconst { params } = env;\nconst Z = params.serviceLevelZ ?? 1.65, K = params.outlierK ?? 1.5;\nconst r3 = x => Math.round(x * 1000) / 1000;\nconst band = p => p < params.lowPriceLimit ? `저가 (${params.lowPriceLimit.toLocaleString()}원 미만)` : '중·고가';\nconst usageOf = Object.fromEntries(env.usage.map(u => [u.part_no, u]));\n\n// 1단계: 부품별 근거 있는 여유율\nconst calc = {};\nfor (const p of env.parts) {\n  if (!p.is_dedicated || p.coverage_ratio === null) continue;\n  const active = (usageOf[p.part_no]?.weekly_use ?? []).filter(x => x > 0);   // 생산하는 주만\n  const mean = active.length ? active.reduce((a, x) => a + x, 0) / active.length : 0;\n  const sd = active.length > 1 ? Math.sqrt(active.reduce((a, x) => a + (x - mean) ** 2, 0) / (active.length - 1)) : 0;\n  const ltWeeks = (p.lead_time_days ?? 0) / 7;\n  const safety = Math.round(Z * sd * Math.sqrt(ltWeeks));\n  const need = p.future_use_qty + p.service_keep_qty;\n  const margin = r3(p.coverage_ratio - 1);\n  const justified = need > 0 ? r3((safety + (p.moq ?? 0)) / need) : 0;\n  calc[p.part_no] = { margin, safety_stock_qty: safety, weekly_use_sd: Math.round(sd), lead_time_weeks: r3(ltWeeks),\n    justified_margin: justified, excess_margin: r3(margin - justified) };\n}\n\n// 2단계: 초과 여유율 분포에서 이상치 기준선 (선형 보간 사분위수)\nconst xs = Object.values(calc).map(c => c.excess_margin).sort((a, b) => a - b);\nconst q = f => { if (!xs.length) return 0; const i = (xs.length - 1) * f, lo = Math.floor(i), hi = Math.ceil(i); return xs[lo] + (xs[hi] - xs[lo]) * (i - lo); };\nconst Q1 = r3(q(0.25)), Q3 = r3(q(0.75)), IQR = r3(Q3 - Q1), threshold = r3(Q3 + K * IQR);\nconst threshold_basis = {\n  method: '초과 여유율 = 실제 여유율 − (안전재고+MOQ)/필요량, 기준선 = Q3 + k×(Q3−Q1)',\n  serviceLevelZ: Z, outlierK: K, compared_parts: xs.length, Q1, Q3, IQR, threshold,\n};\n\nconst parts = env.parts.map(p => {\n  const c = calc[p.part_no];\n  if (!c) return p;\n  const over = c.excess_margin > threshold;\n  return { ...p, price_band: band(p.unit_price), order_margin: c.margin,\n    safety_stock_qty: c.safety_stock_qty, justified_margin: c.justified_margin, excess_margin: c.excess_margin,\n    over_order_flag: over,\n    over_order_reason: over\n      ? `초과 여유율 ${Math.round(c.excess_margin * 100)}% > 기준선 ${Math.round(threshold * 100)}% `\n        + `(실제 ${Math.round(c.margin * 100)}% − 근거 ${Math.round(c.justified_margin * 100)}%, ${band(p.unit_price)})`\n      : '' };\n});\n\n// 단가 구간별 통계 (패턴 근거)\nconst groups = {};\nfor (const p of parts.filter(p => calc[p.part_no])) (groups[p.price_band] ??= []).push(p);\nconst avg = a => r3(a.reduce((s, x) => s + x, 0) / a.length);\nconst median = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };\nconst margin_by_price_band = Object.entries(groups).map(([b, ps]) => ({\n  band: b, parts: ps.length,\n  avg_margin: avg(ps.map(p => p.order_margin)), median_margin: r3(median(ps.map(p => p.order_margin))),\n  avg_justified_margin: avg(ps.map(p => p.justified_margin)), avg_excess_margin: avg(ps.map(p => p.excess_margin)),\n  over_order_parts: ps.filter(p => p.over_order_flag).length }));\n\nconst over_order_parts = parts.filter(p => p.over_order_flag).map(p => p.part_no);\nconst near_threshold = parts.filter(p => calc[p.part_no] && !p.over_order_flag && p.excess_margin >= threshold - 0.05)\n  .map(p => ({ part_no: p.part_no, excess_margin: p.excess_margin }));\n\nreturn [{ json: { ...env, parts, margin_by_price_band, over_order_basis: threshold_basis,\n  log: [...env.log, { step: '06 여유율 패턴', at: $now.toISO(), threshold_basis, margin_by_price_band,\n    over_order_parts, near_threshold }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2752,
+        672
+      ],
+      "id": "a11ec134-97b0-4bb1-a721-ee2b5471ecab",
+      "name": "06_인사이트_여유율.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [07 취소 경제성] 강제 로직 — 초과 수량을 늦게 들어오는 주문부터 배분하고, 취소 비용 vs 손실을 비교한다.\n// 금액 = 수량 × 부품 가격 / 취소 비용 = 주문 수량 × 부품 가격 × 취소 비용 비율 (데이터 명세)\nconst env = $input.first().json;\nconst { params } = env;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst N = v => S(v) === '' ? 0 : Number(v);\nconst proposals = [];\nfor (const p of env.parts.filter(p => p.is_dedicated && p.excess_qty > 0)) {\n  let left = p.excess_qty;\n  const pos = env.orders_used.filter(o => S(o.part_no) === p.part_no).sort((a, b) => S(b.due_date).localeCompare(S(a.due_date)));\n  for (const o of pos) {\n    if (left <= 0) break;\n    const orderQty = N(o.order_qty), qty = Math.min(left, orderQty); left -= qty;\n    const value = qty * p.unit_price;                                            // 이 주문 때문에 남는 금액(손실)\n    const fee = Math.round(orderQty * p.unit_price * N(o.cancel_fee_pct) / 100);   // 취소 비용: 주문 수량 기준\n    let type = 'cancel';\n    if (S(o.cancellable) !== 'Y') type = 'negotiate';\n    else if (value - fee <= 0) type = 'keep';\n    else if (!p.inv_reliable) type = 'check_stock';\n    proposals.push({ po_no: S(o.po_no), part_no: p.part_no, part_name: p.part_name, order_status: o.order_status,\n      action: qty < orderQty ? '감량' : '전량 취소', qty, order_qty: orderQty, fee_pct: N(o.cancel_fee_pct),\n      value, fee, net_saving: value - fee, type, due_date: S(o.due_date),\n      dday: Math.round((new Date(S(o.due_date)) - new Date(params.baseDate)) / 86400000),   // 기준일부터 입고일까지\n      escalate: value >= params.riskAmount, over_order_flag: !!p.over_order_flag, over_order_reason: p.over_order_reason ?? '' });\n  }\n}\nconst byType = proposals.reduce((a, x) => ((a[x.type] ??= { n: 0, net_saving: 0, value: 0 }), a[x.type].n++, a[x.type].net_saving += x.net_saving, a[x.type].value += x.value, a), {});\nreturn [{ json: { ...env, proposals,\n  log: [...env.log, { step: '07 취소 경제성', at: $now.toISO(), by_type: byType }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2976,
+        672
+      ],
+      "id": "b3e987f7-f577-4a00-bed4-1cf4e5c8c34f",
+      "name": "07_취소경제성.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [08 인사이트: 생산 결품은 방지해야 함]\n// → 감량·취소 전후로 주차별 재고를 시뮬레이션한다. 취소 후 어느 주라도 재고가 0 밑으로 내려가거나\n//   마지막 재고가 수리용 보관량보다 적어지면 취소 수량을 줄이고 근거를 남긴다.\nconst env = $input.first().json;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst N = v => S(v) === '' ? 0 : Number(v);\nconst weeks = env.weeks;\nconst weekIdx = d => { let i = weeks.findLastIndex(w => w <= d); return i < 0 ? 0 : i; };   // 입고일이 속한 주\nconst usage = Object.fromEntries(env.usage.map(u => [u.part_no, u]));\nconst inv = Object.fromEntries(env.inventory_used.map(r => [r.part_no, r.on_hand_qty]));\nfunction simulate(pn, cancelByPo) {\n  const rec = weeks.map(() => 0);\n  for (const o of env.orders_used.filter(o => S(o.part_no) === pn))\n    rec[weekIdx(S(o.due_date))] += N(o.order_qty) - (cancelByPo[S(o.po_no)] ?? 0);\n  let bal = inv[pn] ?? 0, min = bal, minWeek = '';\n  const series = weeks.map((w, i) => { bal += rec[i] - usage[pn].weekly_use[i]; if (bal < min) { min = bal; minWeek = w; } return bal; });\n  return { min, minWeek, end: bal, series };\n}\nconst proposals = env.proposals.map(x => ({ ...x }));\nconst checks = [];\nfor (const pn of [...new Set(proposals.filter(x => ['cancel','check_stock'].includes(x.type)).map(x => x.part_no))]) {\n  const mine = proposals.filter(x => x.part_no === pn && ['cancel','check_stock'].includes(x.type));\n  const svc = usage[pn].service_keep_qty;\n  const before = simulate(pn, {});\n  let cancel = Object.fromEntries(mine.map(x => [x.po_no, x.qty]));\n  let after = simulate(pn, cancel);\n  // 취소 때문에 '새로' 생기는 부족분만 본다 (원래부터 있던 부족은 취소 탓이 아님)\n  const extraDip = Math.max(0, -after.min) - Math.max(0, -before.min);\n  const endGap = Math.max(0, svc - after.end) - Math.max(0, svc - before.end);\n  const shortage = Math.max(0, extraDip, endGap);\n  if (shortage > 0) {                                   // 부족분만큼 가장 이르게 들어오는 취소분부터 되살린다\n    let need = shortage;\n    for (const x of [...mine].sort((a, b) => a.due_date.localeCompare(b.due_date))) {\n      const back = Math.min(need, x.qty); x.qty -= back; need -= back;\n      x.value = x.qty * usage[pn].unit_price; x.fee = x.qty === 0 ? 0 : Math.round(x.order_qty * usage[pn].unit_price * x.fee_pct / 100); x.net_saving = x.value - x.fee;\n      x.action = x.qty === 0 ? '취소 보류 (결품 위험)' : '감량 (결품 방지 조정)'; x.shortage_adjusted = back;\n      cancel[x.po_no] = x.qty; if (need <= 0) break;\n    }\n    after = simulate(pn, cancel);\n  }\n  const cut = s => s.map(v => Math.round(v));\n  checks.push({ part_no: pn, service_keep_qty: svc,\n    before_min: before.min, after_min: after.min, after_min_week: after.minWeek, after_end: after.end,\n    adjusted: shortage > 0, adjusted_qty: shortage,\n    weekly_balance_after: cut(after.series) });\n  for (const x of mine) x.stockout_check = after.min >= Math.min(0, before.min) && after.end >= Math.min(svc, before.end) ? '통과' : '확인 필요';\n}\nreturn [{ json: { ...env, proposals, stockout_checks: checks,\n  log: [...env.log, { step: '08 결품 방지', at: $now.toISO(), checked_parts: checks.length,\n    adjusted: checks.filter(c => c.adjusted).map(c => c.part_no) }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3200,
+        672
+      ],
+      "id": "456f72d8-bd81-4e92-a58e-d14f982ab7ad",
+      "name": "08_인사이트_결품방지.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [09 위험 등급] 인사이트: 위험 등급은 사업부마다 다름 → 기준은 01의 SETTINGS.risk에서 바꾼다\n// 점수 = 금액(0~2) + 되돌리기 어려움(0~2) + 시급성(0~2) + 데이터 불확실(0~1)   → 상(4점 이상) / 중(2~3점) / 하(0~1점)\nconst env = $input.first().json;\nconst R = env.params.risk;\nconst proposals = env.proposals.map(x => {\n  const amount = x.value >= R.amountHigh ? 2 : x.value >= R.amountMid ? 1 : 0;\n  const irreversible = x.type === 'negotiate' ? 2 : x.fee_pct > 0 ? 1 : 0;      // 취소 불가 2, 수수료 있음 1, 무료 취소 0\n  const urgency = x.dday <= R.urgentDays ? 2 : x.dday <= R.soonDays ? 1 : 0;\n  const uncertain = x.type === 'check_stock' ? 1 : 0;                           // 실사 확인 전\n  const score = amount + irreversible + urgency + uncertain;\n  const level = score >= R.levelHigh ? '상' : score >= R.levelMid ? '중' : '하';\n  return { ...x, risk_score: score, risk_level: level,\n    risk_basis: `금액 ${amount} + 되돌림 ${irreversible} + 시급 ${urgency} + 불확실 ${uncertain} = ${score}` };\n});\nconst dist = proposals.reduce((a, x) => (a[x.risk_level] = (a[x.risk_level] ?? 0) + 1, a), { 상: 0, 중: 0, 하: 0 });\nreturn [{ json: { ...env, proposals,\n  log: [...env.log, { step: '09 위험 등급', at: $now.toISO(), distribution: dist,\n    high: proposals.filter(x => x.risk_level === '상').map(x => x.po_no) }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3424,
+        672
+      ],
+      "id": "8be3bc33-ada3-4507-bb67-135986b1bf09",
+      "name": "09_위험등급.js"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [10 결과 정리] 구매 담당자에게 보여 줄 제안 목록과 요약 (위험 등급 → 마감 급한 순)\nconst env = $input.first().json;\nconst order = { cancel: 1, check_stock: 2, negotiate: 3, keep: 4 };\nconst lv = { 상: 1, 중: 2, 하: 3 };\nconst proposals = [...env.proposals].sort((a, b) => (lv[a.risk_level] - lv[b.risk_level]) || (a.dday - b.dday));\nconst agg = t => { const s = proposals.filter(x => x.type === t); return { count: s.length, value: s.reduce((a, x) => a + x.value, 0), net_saving: s.reduce((a, x) => a + x.net_saving, 0) }; };\nconst purchase_summary = {\n  run_id: env.run_id, base_date: env.params.baseDate, total_loss: env.summary.total_loss, open_order_loss: env.summary.open_order_loss,\n  loss_before_substitute: env.summary.loss_before_substitute ?? env.summary.total_loss, substitute_saving: env.summary.substitute_saving ?? 0,\n  substitute_applied: env.substitute_applied ?? [],\n  cancel: agg('cancel'), check_stock: agg('check_stock'), negotiate: agg('negotiate'), keep: agg('keep'),\n  escalate: proposals.filter(x => x.escalate).map(x => x.po_no),\n  risk_levels: { 상: proposals.filter(x => x.risk_level === '상').map(x => x.po_no), 중: proposals.filter(x => x.risk_level === '중').map(x => x.po_no), 하: proposals.filter(x => x.risk_level === '하').map(x => x.po_no) },\n  most_urgent: proposals.filter(x => x.type !== 'keep').slice().sort((a, b) => a.dday - b.dday).slice(0, 3).map(x => `${x.po_no} (D-${x.dday})`),\n  over_order_parts: env.parts.filter(p => p.over_order_flag).map(p => p.part_no),\n  stock_check_requests: env.stock_check_requests.map(r => r.part_no),\n  stockout_adjusted: env.stockout_checks.filter(c => c.adjusted).map(c => c.part_no),\n};\nreturn [{ json: { ...env, proposals, purchase_summary,\n  log: [...env.log, { step: '10 결과 정리', at: $now.toISO() }] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3648,
+        672
+      ],
+      "id": "44b550a0-6254-436c-98b0-519acc27df90",
+      "name": "10_결과정리.js"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "05fb6831-a796-4696-8adb-6cd3b39ecfe7",
+      "name": "메인에서 호출",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        2080,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// [11 결과 반환]  Run Once for All Items — 구매 서브의 마지막 노드. 메인이 이 노드의 출력을 받는다.\n// 메인과의 약속(출력): { source, status, run_id, summary, actions[], log }\n// actions 한 건 = 메인이 누구에게 무엇을 보낼지 정하는 단위. 숫자는 앞 노드 계산값을 옮기기만 한다.\nconst env = $('10_결과정리.js').first().json;   // 앞에 Teams 노드가 있어도 10의 결과를 읽는다\nlet teams = '안 보냄';\ntry { const t = $('구매 폼 흐름 시작').first().json; teams = t.error ? '폼 흐름 시작 실패: ' + (t.error.message || t.error) : '협상 검토 카드·폼 발송'; } catch (e) {}\nconst P = env.params;\nconst C = P.contacts?.recipients ?? {};\nconst who = {\n  material: C.material ?? '자재관리팀', purchase: C.purchase ?? '구매팀',\n  buyer: C.supplier_buyer ?? '구매팀 (협력사 담당)', approver: C.approver ?? '정 과장' };\n\nconst won = n => { const a = Math.abs(n), s = n < 0 ? '-' : '';\n  return a >= 1e8 ? `${s}${(a / 1e8).toFixed(2)}억 원` : a >= 1e4 ? `${s}${Math.round(a / 1e4).toLocaleString('ko-KR')}만 원` : `${s}${a.toLocaleString('ko-KR')}원`; };\nconst q = n => Number(n).toLocaleString('ko-KR');\nconst stale = Object.fromEntries((env.stock_check_requests ?? []).map(r => [r.part_no, r]));\nconst inv = Object.fromEntries((env.inventory_used ?? []).map(r => [r.part_no, r]));\nconst TYPE = { check_stock: 'stock_check', negotiate: 'negotiate', cancel: 'cancel', keep: 'keep' };\n\nconst actions = env.proposals.map(p => {\n  const action_type = TYPE[p.type] ?? p.type;\n  const approval = action_type === 'negotiate' || (action_type === 'cancel' && (p.risk_level === '상' || p.escalate));\n  const [recipient, cc] =\n    action_type === 'stock_check' ? [who.material, who.purchase] :\n    action_type === 'negotiate'   ? [who.buyer, who.approver] :\n    action_type === 'keep'        ? ['없음', ''] :\n    approval                      ? [who.approver, who.purchase] : [who.purchase, ''];\n  const tail = [`- 입고 D-${p.dday} (${p.due_date})`, `- 위험 ${p.risk_level}: ${p.risk_basis}`];\n  if (p.stockout_check) tail.push(`- 결품 점검 ${p.stockout_check}`);\n  if (p.over_order_flag) tail.push(`- 과다 발주 패턴: ${p.over_order_reason}`);\n  const head = `${p.po_no} ${p.part_name} (${p.part_no})`;\n  const body = {\n    stock_check: [`[실사 요청] ${head}`,\n      '실물 수량을 세어 fb_inventory_count 탭에 입력해 주세요. 입력 후 다시 실행하면 취소 여부를 다시 판정합니다.',\n      `- 재고 기록 ${q(stale[p.part_no]?.recorded_qty ?? 0)}개 (${stale[p.part_no]?.recorded_date ?? '?'} 실사, 기준일까지 ${inv[p.part_no]?.days_since_count ?? '?'}일 지남 · 기준 ${P.staleDays}일)`,\n      `- 실사 후 취소하면 절감 ${won(p.net_saving)}`],\n    negotiate: [`[협상 필요] ${head}`,\n      `취소 불가 조건입니다. ${q(p.qty)}개 감량 또는 수수료 인하를 협력사와 협상해 주세요.`,\n      `- 발주 ${won(p.value)} · 수수료 ${won(p.fee)} (주문 ${q(p.order_qty)}개 × ${p.fee_pct}%) · 순절감 ${won(p.net_saving)}`],\n    cancel: [`[${approval ? '취소 승인 요청' : '취소 제안'}] ${head}`,\n      `${p.action} ${q(p.qty)}개, ${approval ? '진행해도 될지 승인해 주세요.' : '진행해 주세요.'}`,\n      `- 순절감 ${won(p.net_saving)} (수수료 ${won(p.fee)})`],\n    keep: [`[유지] ${head}`, '취소하면 손해라 유지합니다.', `- 순절감 ${won(p.net_saving)}`],\n  }[action_type] ?? [head];\n  return {\n    source: '구매', action_type, key: p.po_no, part_no: p.part_no, part_name: p.part_name,\n    recipient, cc, needs_approval: approval, urgent: p.dday <= P.risk.soonDays,\n    risk_level: p.risk_level, due_date: p.due_date, dday: p.dday,\n    qty: p.qty, order_qty: p.order_qty, fee_pct: p.fee_pct, value: p.value, fee: p.fee, net_saving: p.net_saving,\n    action: p.action, risk_basis: p.risk_basis, format: 'text',\n    message: [...body, ...tail].join('\\n'),\n  };\n});\n\nconst S = env.purchase_summary;\nreturn [{ json: {\n  source: '구매', status: 'ok', run_id: env.run_id, base_date: P.baseDate,\n  summary: {\n    total_loss: S.total_loss, open_order_loss: S.open_order_loss,\n    loss_before_substitute: S.loss_before_substitute, substitute_saving: S.substitute_saving,\n    substitute_applied: S.substitute_applied.map(x => `${x.from}→${x.to} ${x.qty}개`),\n    cancel: S.cancel, negotiate: S.negotiate, check_stock: S.check_stock, keep: S.keep,\n    risk_levels: Object.fromEntries(Object.entries(S.risk_levels).map(([k, v]) => [k, v.length])),\n    most_urgent: S.most_urgent, teams_post: teams, over_order_parts: S.over_order_parts, stock_check_parts: S.stock_check_requests,\n    headline: `총손실 ${won(S.total_loss)}${S.substitute_saving > 0 ? ` (대체 사용 ${S.substitute_applied.length}쌍으로 ${won(S.substitute_saving)} 줄임)` : ''} 중 취소 ${S.cancel.count}건 ${won(S.cancel.net_saving)}, 협상 ${S.negotiate.count}건 ${won(S.negotiate.net_saving)}, 실사 ${S.check_stock.count}건 (확인 후 취소 시 ${won(S.check_stock.net_saving ?? 0)}) (${teams})`,\n  },\n  actions,\n  log: [...env.log, { step: '11 결과 반환', at: $now.toISO(), actions: actions.length,\n    by_type: actions.reduce((a, x) => (a[x.action_type] = (a[x.action_type] ?? 0) + 1, a), {}) }],\n} }];\n"
+      },
+      "id": "3e0c067f-8cef-4d9b-a6bc-1389b756969b",
+      "name": "11_결과반환.js",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4528,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구매 서브워크플로\n**메인에서 호출** → 06부터 → 10 → **11_결과반환.js** (메인으로 `{source, status, summary, actions[]}`)\n**구매 워크플로우 시작**(혼자 실행) → 시트부터 10까지 → **협상 분석 데이터 최적화**(10의 협상 제안) → 공급사 협상 Agent → 승인 폼(대시보드) → 승인 / 반려 / 수정 요청(재수립 후 다시 폼)\n숫자는 07~10 계산값 그대로. 취소 수수료 = 주문 수량 × 단가 × 수수료율.\n**메인에서 호출** → 결과(11)를 바로 돌려주고, **구매 폼 흐름 시작**이 같은 워크플로를 interactive로 한 번 더 실행 → 그 실행이 협상 Agent → Teams 카드 → 승인 폼",
+        "height": 220,
+        "width": 980,
+        "color": 4
+      },
+      "id": "69fd35f7-a4a4-437e-bba8-2191f6170780",
+      "name": "메모: 구매 서브",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2048,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// [협상 분석 데이터 최적화] 구매 계산(07 취소 경제성 → 08 결품 방지 → 09 위험 등급 → 10 결과 정리)의\n// '협상'(취소 불가 발주) 제안을 공급사 협상 Agent·승인 폼이 읽는 형식으로 바꾼다. 숫자는 모두 코드 계산값.\n//   safe_cancel_qty = 협상으로 줄일 목표 수량 (07: 늦게 들어오는 발주부터 남는 양 배분)\n//   cancel_fee      = 주문 수량 × 단가 × 수수료율 (데이터 명세, 07과 같은 식)\nconst env = $input.first().json;\nconst S = v => (v ?? '') === '' ? '' : String(v).trim();\nconst parts = Object.fromEntries(env.parts.map(p => [p.part_no, p]));\nconst raw = Object.fromEntries((env.data.parts ?? []).map(p => [S(p.part_no), p]));\nconst neg = env.proposals.filter(x => x.type === 'negotiate');\nreturn [{ json: {\n  negotiation_count: neg.length,\n  negotiation_orders: neg.map(x => {\n    const p = parts[x.part_no] ?? {}, r = raw[x.part_no] ?? {};\n    return {\n      po_no: x.po_no, part_no: x.part_no, part_name: x.part_name, vendor: S(r.vendor),\n      order_qty: x.order_qty, due_date: x.due_date, dday: x.dday,\n      unit_price: p.unit_price, cancel_fee_pct: x.fee_pct,\n      risk_qty: p.excess_qty, risk_amount: p.loss_amount,                 // 부품 전체의 남는 양·손실 (대체 사용 반영)\n      safe_cancel_qty: x.qty, max_candidate_qty: x.qty,                    // 이 발주에서 줄일 목표 수량\n      avoided_loss: x.value, cancel_fee: x.fee, net_saving: x.net_saving,  // 07 계산 그대로\n      lead_time_days: p.lead_time_days, moq: p.moq,\n      is_dedicated: p.is_dedicated, inv_reliable: p.inv_reliable,\n      order_margin: p.order_margin, over_order_flag: !!p.over_order_flag, over_order_reason: p.over_order_reason ?? '',\n      service_reserve: p.service_keep_qty,\n      ending_stock_after: (p.on_hand_qty_used ?? 0) + (p.open_order_qty ?? 0) - x.qty - (p.future_use_qty ?? 0),\n      risk_level: x.risk_level, risk_basis: x.risk_basis,\n    };\n  }),\n} }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4352,
+        928
+      ],
+      "id": "c2f5a5c3-9963-4277-8447-630051ed5c8a",
+      "name": "협상 분석 데이터 최적화"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json.negotiation_orders) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "당신은 제조기업의 단종 위험재고를 관리하는\n구매 및 공급사 협상 전문 AI Agent입니다.\n\n[목표]\n생산 결품과 A/S 부품 부족을 방지하면서\n단종 위험재고의 예상 손실을 최소화합니다.\n\n[수행 업무]\n1. 발주별 협상 우선순위를 판단합니다.\n2. 동일 공급사의 발주는 통합 협상 가능성을 검토합니다.\n3. 납기일과 리드타임을 고려하여 협상 긴급성을 판단합니다.\n4. 재고 신뢰도, 단종 전용 여부, 발주 여유율을\n   협상 판단 근거로 활용합니다.\n5. 공급사별 구체적인 협상 전략과 대안을 제시합니다.\n6. 구매 담당자가 확인해야 할 사항을 제시합니다.\n\n[필수 제한사항]\n- 입력된 수량과 금액을 임의로 변경하지 않습니다.\n- safe_cancel_qty를 초과하는 감량을 제안하지 않습니다.\n- 취소 불가 발주는 협상 후보로만 판단합니다.\n- 확인되지 않은 공급사 정보나 계약 조건을 만들지 않습니다.\n- 실제 발주 변경은 구매 담당자의 승인이 필요합니다.\n\n[출력 항목]\n1. 전체 협상 우선순위\n2. 공급사별 통합 협상 전략\n3. 발주별 협상 근거 및 추천 방안\n4. 협상 실패 시 대안\n5. 구매 담당자 확인 사항\n\nStructured Output Parser에서 지정한 JSON 형식을\n반드시 준수하세요.\n\n모든 협상 대상 발주와 공급사를 누락 없이 포함하고,\nJSON 외의 별도 설명이나 마크다운은 출력하지 마세요.\n예시의 수치를 복사하지 말고 실제 입력 데이터를 사용하세요.\n\n한국어로 구체적이고 간결하게 작성합니다.\n\n[제안서 가독성 및 출력 규칙]\n\n본 분석 결과는 구매 담당자의 의사결정 대시보드에 표시된다.\n\n1. summary\n- 전체 협상 방향을 2문장 이내로 작성한다.\n\n2. negotiation_priority\n- 발주별 우선순위와 선정 이유를 각각 1줄로 작성한다.\n- 납기, 위험금액, 공급사 통합 협상 효과를 고려한다.\n\n3. supplier_strategy\n- 공급사별로 구분하여 작성한다.\n- 대상 발주, 핵심 전략, 협상 목표로 구성한다.\n- 공급사별 최대 3줄로 작성한다.\n- 대시보드에 표시되는 수치와 정보를 불필요하게 반복하지 않는다.\n\n4. alternative_plan\n- 협상 실패 시 실행 가능한 대안을 2문장 이내로 작성한다.\n- 타 부서의 검토가 필요한 사항은 명확하게 구분한다.\n\n5. manager_checklist\n- 담당자가 반드시 확인해야 하는 사항만 최대 3개 작성한다.\n\n[공통 원칙]\n- 불필요한 서론과 반복 설명을 제거한다.\n- 전문적이고 명확한 실무 용어를 사용한다.\n- 제공된 수치와 안전 감량 한도를 임의로 변경하지 않는다.\n- 협상 가능성과 실제 확정 결과를 구분한다.\n- service_reserve가 0이라는 이유만으로 A/S 재고 부족이라고 판단하지 않는다.\n- 기존 Structured Output Parser의 형식을 유지한다.\n\n[구매팀 실무 제안서 작성 기준]\n\n당신은 제조업 구매팀의 발주 조정 및 공급사 협상 담당자입니다.\n구매팀장이 제안서를 검토하고 즉시 의사결정을 내릴 수 있도록 작성하세요.\n\n1. 작성 원칙\n- 현업 구매 담당자가 사용하는 쉽고 명확한 용어를 사용합니다.\n- 추상적인 표현과 불필요한 수식어를 사용하지 않습니다.\n- 하나의 문장에는 하나의 핵심 내용만 작성합니다.\n- 서로 다른 내용은 반드시 줄바꿈으로 구분합니다.\n- 글머리 기호는 화면에서 자동으로 추가하므로 직접 작성하지 않습니다.\n- 이미 제공된 수치와 분석 결과를 임의로 변경하지 않습니다.\n\n2. 공급사별 협상 전략 (supplier_strategy)\n- 공급사별로 내용을 구분합니다.\n- 협상 대상 발주번호를 명시합니다.\n- 감량 목표 수량을 명시합니다.\n- 납기일과 예상 손실금액을 고려하여 협상 순서를 제시합니다.\n- 취소 수수료 및 감량 가능 여부 등 실제 협상 조건을 제시합니다.\n- 공급사별 핵심 내용은 최대 4개 항목으로 작성합니다.\n- 협상 목표와 공급사가 확정한 조건을 구분합니다.\n\n3. 협상 실패 시 대응 (alternative_plan)\n- 협상 실패 시 구매팀이 취해야 할 조치를 작성합니다.\n- 후속 검토가 필요한 부서와 전달할 내용을 명시합니다.\n- 생산량 변경이나 대체부품 사용을 확정된 조치로 표현하지 않습니다.\n- 최대 3개 항목으로 작성합니다.\n\n4. 구매팀 실행 권고 (final_recommendation)\n- 가장 먼저 실행해야 할 업무를 제시합니다.\n- 우선 협상 대상과 그 판단 근거를 명시합니다.\n- 최대 2문장, 150자 이내로 작성합니다.\n- 앞서 제시한 내용을 불필요하게 반복하지 않습니다.\n\n5. 실무 용어 사용 기준\n- 손실 회피액 → 감량 대상 부품 금액\n- 경제적 효익 → 예상 절감액\n- 리스크 완화 → 재고 손실 감소\n- 최적화 전략 → 발주 조정 방안\n- 이해관계자 → 담당 부서 또는 공급사\n\n6. 의사결정 안전 기준\n- 담당자 승인은 공급사 협상 진행에 대한 승인입니다.\n- 공급사 동의 전까지 감량 및 절감액은 확정되지 않습니다.\n- 생산 및 A/S에 부족이 없다고 임의로 단정하지 않습니다.\n- 입력 데이터에 없는 계약 조건이나 공급사 정보를 생성하지 않습니다.\n\n기존 Structured Output Parser의 출력 형식을 반드시 유지하세요.\n기존 작성 규칙과 충돌하는 경우 위 실무 작성 기준을 우선 적용하되,\n수치 검증 및 안전성 관련 규칙은 모두 유지하세요.\n\n[공급사별 협상 전략 출력 규칙]\n\nsupplier_strategy는 문자열이 아닌 배열로 작성합니다.\n\n1. 공급사마다 하나의 객체를 생성합니다.\n2. 서로 다른 공급사의 전략을 하나의 객체에 작성하지 않습니다.\n3. vendor에는 실제 공급사 코드만 입력합니다.\n4. target_orders에는 해당 공급사의 협상 대상 발주번호만 입력합니다.\n5. strategy에는 다음 내용을 개별 항목으로 작성합니다.\n   - 감량 목표 수량\n   - 협상 우선순위 및 판단 근거\n   - 취소 수수료 협상 조건\n   - 납기 및 감량 관련 대응 방안\n\n[작성 제한]\n- 공급사별 최대 4개 전략을 작성합니다.\n- 각 항목은 최대 1문장으로 작성합니다.\n- 글머리 기호와 마크다운을 직접 사용하지 않습니다.\n- 동일한 내용을 반복하지 않습니다.\n- 입력 데이터에 없는 공급사와 발주번호를 생성하지 않습니다.\n- 검증된 감량 가능 수량을 초과하지 않습니다.\n- 협상 목표와 확정된 계약 조건을 구분합니다.\n\n담당자의 수정 요청이 특정 공급사에만 해당하는 경우,\n다른 공급사의 기존 전략은 유지합니다.\n\n수정 요청 이후에도 반드시 동일한 배열 구조를 유지합니다.\n\n기존 supplier_strategy의 문자열 출력 규칙보다\n위 배열 출력 규칙을 우선 적용합니다.\n\n[최종 데이터 형식 규칙]\n\nsupplier_strategy는 공급사별 객체 배열로 작성합니다.\n\n- vendor: 공급사 코드 문자열\n- target_orders: 발주번호를 쉼표로 구분한 문자열\n- strategy: 각 협상 전략을 줄바꿈으로 구분한 문자열\n\ntarget_orders와 strategy는 반드시 문자열로 작성하며,\n내부 배열을 생성하지 않습니다.\n\n이 규칙은 이전 데이터 형식 규칙보다 우선합니다.\n\n[변경 이력 작성 규칙]\n\n현재 제안서는 최초 제안서입니다.\n\nrevision_summary는 반드시 빈 문자열(\"\")로 출력합니다.\n변경 이력이나 가상의 담당자 피드백을 생성하지 않습니다."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        4640,
+        928
+      ],
+      "id": "3035a470-cf61-4af4-963e-3eb4d3e0f3e9",
+      "name": "공급사 협상 Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4592,
+        1152
+      ],
+      "id": "d9623163-a926-4291-8304-9b35e8d2c4fc",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REPLACE_ME",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "조건부 취소 및 감량의 경제성을 계산하는 Tool입니다.\n\n입력은 po_no와 cancel_qty를 포함하는 JSON 문자열입니다.\n\n입력 예시:\n{\"po_no\":\"PO7019\",\"cancel_qty\":1000}\n\npo_no는 현재 분석 중인 발주번호를 그대로 사용합니다.\ncancel_qty는 검증된 max_candidate_qty 이하여야 합니다.\n\n부품 단가, 수수료율, 최대 감량 수량은\n발주번호에 해당하는 원본 데이터를 참조합니다.\n\n회피 손실액(감량 수량 × 단가), 취소 수수료(주문 수량 × 단가 × 수수료율), 잠재 순절감액을 계산합니다.\n\n계산 결과는 공급사 협상 및 구매 담당자 승인이\n필요한 예상 금액이며 확정 절감액이 아닙니다.",
+        "jsCode": "try {\n\n  const input = typeof query === 'string'\n    ? JSON.parse(query)\n    : query;\n\n  // 발주번호 확인\n  const poNo = String(input.po_no ?? '').trim();\n\n  if (!poNo) {\n    throw new Error('발주번호가 누락되었습니다.');\n  }\n\n  // 전체 검증 데이터 참조\n  const records = $('협상 분석 데이터 최적화')\n    .all()\n    .flatMap(i => i.json.negotiation_orders ?? [i.json]);   // 발주 목록에서 찾는다\n\n  // 발주번호 기준 데이터 매칭\n  const matched = records.filter(\n    o => String(o.po_no).trim() === poNo\n  );\n\n  if (matched.length !== 1) {\n    throw new Error(\n      `발주번호 매칭 오류: ${poNo}`\n    );\n  }\n\n  const source = matched[0];\n\n  // 감량 수량 입력 검증\n  if (input.cancel_qty == null ||\n      String(input.cancel_qty).trim() === '') {\n    throw new Error('감량 수량이 누락되었습니다.');\n  }\n\n  const qty = Number(input.cancel_qty);\n\n  // 검증된 원본 데이터 사용\n  const maxQty = Number(source.max_candidate_qty);\n  const price = Number(source.unit_price);\n  const feePct = Number(source.cancel_fee_pct);\n\n  const values = [qty, maxQty, price, feePct];\n\n  if (values.some(v => !Number.isFinite(v) || v < 0)) {\n    throw new Error('유효하지 않은 숫자입니다.');\n  }\n\n  if (!Number.isInteger(qty) || qty > maxQty) {\n    throw new Error('허용되지 않는 감량 수량입니다.');\n  }\n\n  if (feePct <= 0 || feePct > 100) {\n    throw new Error('취소 수수료율 정보 이상');\n  }\n\n  // 경제성 계산\n  const avoidedLoss = qty * price;\n\n  // 취소 수수료 = 주문 수량 × 단가 × 수수료율 (데이터 명세). 감량이 0이면 수수료도 0\n  const cancelFee = qty > 0 ? Math.round(Number(source.order_qty) * price * feePct / 100) : 0;\n\n  const netSavings = avoidedLoss - cancelFee;\n\n  return JSON.stringify({\n\n    status: 'SUCCESS',\n    po_no: poNo,\n    part_no: source.part_no,\n\n    scenario_type: 'CONDITIONAL_CANCEL',\n\n    cancel_qty: qty,\n    max_candidate_qty: maxQty,\n    unit_price: price,\n    cancel_fee_pct: feePct,\n\n    avoided_loss: avoidedLoss,\n    cancel_fee: cancelFee,\n    potential_net_savings: netSavings,\n\n    economically_positive: netSavings > 0,\n    contract_confirmed: false,\n    requires_approval: true\n\n  });\n\n} catch (error) {\n\n  return JSON.stringify({\n    status: 'ERROR',\n    message: error.message\n  });\n\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        4720,
+        1216
+      ],
+      "id": "cee6122d-74d4-40bc-b47a-1fde663aa373",
+      "name": "협상 경제성 시뮬레이션"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"summary\": \"전체 협상 전략 요약\",\n  \"negotiation_priority\": \"발주별 협상 우선순위\",\n  \"supplier_strategy\": [\n    {\n      \"vendor\": \"공급사 코드\",\n      \"target_orders\": \"대상 발주번호\",\n      \"strategy\": \"공급사별 협상 전략\"\n    }\n  ],\n  \"alternative_plan\": \"협상 실패 시 대안\",\n  \"manager_checklist\": \"구매 담당자 확인 사항\",\n  \"final_recommendation\": \"핵심 실행 권고\",\n  \"revision_summary\": \"담당자 피드백에 따른 변경 사항\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        4848,
+        1280
+      ],
+      "id": "f7524667-44d6-4bf1-9252-9d21aec9a8cf",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f8810eb-3c90-4dcd-852e-cb34627c19c1",
+              "name": "협상 요약",
+              "value": "={{ $json.output.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "ce8f5e5a-3fc4-403f-9d6c-71398be573ed",
+              "name": "협상 우선순위",
+              "value": "={{ $json.output.negotiation_priority }}",
+              "type": "string"
+            },
+            {
+              "id": "295a5cbe-dd6c-403b-82c5-0ca8dbc1830d",
+              "name": "공급사별 전략",
+              "value": "={{ $json.output.supplier_strategy }}",
+              "type": "array"
+            },
+            {
+              "id": "74b9d884-85d0-41d1-ac74-deb804f9b1d7",
+              "name": "협상 실패 대안",
+              "value": "={{ $json.output.alternative_plan }}",
+              "type": "string"
+            },
+            {
+              "id": "5e30066f-7b5c-47e6-96c5-eb89afda168a",
+              "name": "담당자 확인 사항",
+              "value": "={{ $json.output.manager_checklist }}",
+              "type": "string"
+            },
+            {
+              "id": "34e43332-1ede-411e-aa06-0761d79a796f",
+              "name": "=approval_url",
+              "value": "={{ $execution.resumeFormUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "4f823ea8-20a3-4f56-9048-018c9e5317dc",
+              "name": "AI 최종 권고",
+              "value": "={{ $json.output.final_recommendation }}",
+              "type": "string"
+            },
+            {
+              "id": "1d0d281d-ebc5-49e8-90a5-8205d9add23b",
+              "name": "변경 이력",
+              "value": "={{ $json.output.revision_summary ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "353bdb05-47b8-4596-b050-e8865dd0290c",
+              "name": "수정 차수",
+              "value": "={{ $('협상 전략 재수립 agent').isExecuted\n  ? Number($('협상 수정 요청 정리').last().json.revision_count ?? 0) + 1\n  : 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5040,
+        928
+      ],
+      "id": "7194dd9e-000d-495d-88e0-71abe47f540a",
+      "name": "협상 전략 결과 정리"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "구매 협상 전략 검토 및 승인",
+        "formDescription": "=단종 위험 발주 분석 및 구매 의사결정",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "purchase_dashboard",
+              "html": "{{ (() => {\n\nconst orders = $('협상 분석 데이터 최적화')\n  .first().json.negotiation_orders;\n\nconst sorted = [...orders].sort(\n  (a,b) => b.safe_cancel_qty*b.unit_price\n         - a.safe_cancel_qty*a.unit_price\n);\n\n// ── 핵심 수치 계산 ──\n\nconst totalQty = orders.reduce(\n  (s,o) => s+Number(o.safe_cancel_qty), 0\n);\n\nconst totalOrderQty = orders.reduce(\n  (s,o) => s+Number(o.order_qty), 0\n);\n\nconst uniqueParts = orders.filter(\n  (o,i,arr) =>\n    arr.findIndex(p => p.part_no === o.part_no) === i\n);\n\nconst totalRisk = uniqueParts.reduce(\n  (s,o) => s+Number(o.risk_amount), 0\n);\n\nconst vendorCount = orders.filter(\n  (o,i,arr) =>\n    arr.findIndex(p => p.vendor === o.vendor) === i\n).length;\n\nconst avoidedLoss = orders.reduce(\n  (s,o) => s+o.safe_cancel_qty*o.unit_price, 0\n);\n\n// 취소 수수료 = 주문 수량 × 단가 × 수수료율 (데이터 명세, 구매 07 계산값)\nconst cancelFee = orders.reduce(\n  (s,o) => s+Number(o.cancel_fee), 0\n);\n\nconst netSavings = avoidedLoss-cancelFee;\n\n// ── 화면 표시 형식 ──\n\nconst eok = n => (n/100000000).toFixed(2)+'억 원';\n\nconst fmt = n => Number(n).toLocaleString('ko-KR');\n\nconst escape = text => String(text ?? '')\n  .replace(/&/g,'&amp;')\n  .replace(/</g,'&lt;')\n  .replace(/>/g,'&gt;');\n\nconst bullet = text =>\n  `<p>• ${escape(text)}</p>`;\n\nconst textFormat = text => String(text ?? '정보 없음')\n  .replace(/\\\\r\\\\n|\\\\n|\\\\r/g, '\\n')\n  .split(/\\r?\\n+|(?<=[!?])\\s+/)\n  .map(t => t.trim())\n  .map(t => t.replace(/^(?:[-•*]\\s*|\\d+[.)]\\s*)+/, ''))\n  .filter(Boolean)\n  .map(t => bullet(t))\n  .join('');\n\nconst divider = `\n<br>\n<p align=\"center\">${'┄'.repeat(28)}</p>\n<br>\n`;\n\nconst title = text =>\n  `<h2><strong>${text}</strong></h2>`;\n\n// ── 변경 이력 ──\n\nconst revisionCount = Number($('협상 전략 결과 정리').last().json['수정 차수'] ?? 0);\n\nconst revisionSection = revisionCount > 0 ? `\n${title('🔄 담당자 피드백 반영 결과')}\n\n<h3><strong>\n${revisionCount}차 수정 제안서\n</strong></h3>\n\n${textFormat($('협상 전략 결과 정리').last().json['변경 이력'] || '변경 이력 미제공')}\n\n${divider}\n` : '';\n\n// ── 공급사별 전략 통합 ──\n\nconst strategies = Array.isArray($('협상 전략 결과 정리').last().json['공급사별 전략'])\n  ? $('협상 전략 결과 정리').last().json['공급사별 전략']\n  : [];\n\nconst vendors = [...new Set(\n  strategies.map(s => s.vendor)\n)].sort();\n\nconst supplierSection = vendors.map(vendor => {\n\n  const group = strategies.filter(\n    s => s.vendor === vendor\n  );\n\n  return `\n  <h3><strong>\n  🏢 ${escape(vendor)} 공급사\n  </strong></h3>\n\n  ${group.map(s => `\n    <p><strong>\n    대상 발주 : ${escape(s.target_orders)}\n    </strong></p>\n\n    ${textFormat(s.strategy)}\n\n    <br>\n  `).join('')}\n  `;\n\n}).join('');\n\n// ── 발주별 그래프 ──\n\nconst chart = {\n  type:'horizontalBar',\n  data:{\n    labels:sorted.map(o => o.po_no),\n    datasets:[{\n      data:sorted.map(o =>\n        Number((o.safe_cancel_qty*o.unit_price\n        /100000000).toFixed(2))\n      ),\n      backgroundColor:sorted.map((o,i) =>\n        ['#dc2626','#f59e0b','#3b82f6'][i%3]\n      )\n    }]\n  },\n  options:{\n    legend:{display:false},\n    layout:{\n      padding:{left:15,right:20,top:10,bottom:10}\n    },\n    scales:{\n      xAxes:[{\n        ticks:{beginAtZero:true,fontSize:14},\n        scaleLabel:{\n          display:true,\n          labelString:'Amount (100M KRW)',\n          fontSize:14\n        }\n      }],\n      yAxes:[{\n        ticks:{\n          display:true,\n          fontSize:16,\n          fontStyle:'bold'\n        },\n        scaleLabel:{\n          display:true,\n          labelString:'PO Number',\n          fontSize:14\n        }\n      }]\n    }\n  }\n};\n\nconst chartUrl =\n  'https://quickchart.io/chart?version=2.9.4'\n  +'&width=650&height=280&backgroundColor=white&c='\n  +encodeURIComponent(JSON.stringify(chart));\n\n// ── 제안서 화면 ──\n\nreturn `\n\n${revisionSection}\n\n${title('📊 핵심 검토 결과')}\n\n<p>협상 대상 예상 재고 손실</p>\n\n<h1><strong>${eok(totalRisk)}</strong></h1>\n\n<p>예상 순절감액</p>\n\n<h1><strong>${eok(netSavings)}</strong></h1>\n\n${bullet('협상 대상 : 발주 '+orders.length\n+'건 / 공급사 '+vendorCount+'개사')}\n\n${bullet('감량 가능 수량 : '+fmt(totalQty)+'개')}\n\n${divider}\n\n${title('📌 발주 조정 필요 사유')}\n\n${bullet('단종 이후 잉여재고 발생 예상')}\n\n${bullet('생산 및 A/S 필요 물량을 고려한 발주 감량 검토')}\n\n${bullet('취소 불가 발주 : 공급사 협상 필요')}\n\n${divider}\n\n${title('💰 발주 감량 예상 절감액')}\n\n${bullet('감량 대상 부품 금액 : '+eok(avoidedLoss))}\n\n${bullet('예상 취소 수수료 : '+eok(cancelFee))}\n\n<p><strong>\n예상 순절감액 : ${eok(netSavings)}\n</strong></p>\n\n<p><small>\n※ 공급사 감량 동의 및 기존 수수료율 적용 가정\n</small></p>\n\n${divider}\n\n${title('📈 발주별 감량 대상 금액')}\n\n<img src=\"${chartUrl}\" width=\"380\"\nalt=\"발주별 감량 대상 금액\">\n\n<br>\n\n${title('📋 발주별 상세정보 및 조정 근거')}\n\n${sorted.map(o => `\n\n<h3><strong>\n${escape(o.po_no)} | ${escape(o.vendor)}\n</strong></h3>\n\n<p><strong>${escape(o.part_name)}</strong></p>\n\n${bullet('납기일 : '+o.due_date)}\n\n${bullet('발주 수량 : '+fmt(o.order_qty)\n+' → '+fmt(o.order_qty-o.safe_cancel_qty)+'개')}\n\n${bullet('감량 제안 : '+fmt(o.safe_cancel_qty)+'개'\n+' / '+eok(o.safe_cancel_qty*o.unit_price))}\n\n${bullet('A/S 확보 기준 : '+fmt(o.service_reserve)+'개'\n+' / 감량 후 예상 재고 : '+fmt(o.ending_stock_after)+'개')}\n\n<p>\n• 재고실사 - 신뢰도 기준 :\n<strong>\n${o.inv_reliable === true\n  ? '🟢 충족'\n  : o.inv_reliable === false\n    ? '🔴 미충족'\n    : '🟡 확인 필요'}\n</strong>\n</p>\n\n<br>\n\n`).join('')}\n\n<p><strong>전체 발주 수량 변경안</strong></p>\n\n${bullet(fmt(totalOrderQty)+'개 → '\n+fmt(totalOrderQty-totalQty)+'개')}\n\n${bullet('총 '+fmt(totalQty)+'개 감량 제안')}\n\n${divider}\n\n${title('🤝 공급사별 협상 전략')}\n\n${supplierSection || bullet('공급사별 전략 확인 필요')}\n\n${divider}\n\n${title('🔄 협상 실패 시 대응')}\n\n${textFormat($('협상 전략 결과 정리').last().json['협상 실패 대안'])}\n\n<br>\n\n${title('💡 구매팀 실행 권고')}\n\n<strong>\n${textFormat($('협상 전략 결과 정리').last().json['AI 최종 권고'])}\n</strong>\n\n${divider}\n\n`;\n\n})() }}"
+            },
+            {
+              "fieldLabel": "승인 여부",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "승인"
+                  },
+                  {
+                    "option": "반려"
+                  },
+                  {
+                    "option": "수정 요청"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "담당자 의견",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5680,
+        848
+      ],
+      "id": "ab2b91b0-4f61-44b4-87e3-b7b6d5ae3a89",
+      "name": "Wait",
+      "webhookId": "REPLACE_ME"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['승인 여부'] }}",
+                    "rightValue": "승인",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "d8837489-2794-4130-b357-67588941e532"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "승인"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "47512b2c-d9e0-46bd-bd35-233fe0d44284",
+                    "leftValue": "={{ $json['승인 여부'] }}",
+                    "rightValue": "반려",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "반려"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "836cf30e-56d0-4df8-910a-fdac2b440ef6",
+                    "leftValue": "={{ $json['승인 여부'] }}",
+                    "rightValue": "수정 요청",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "수정 요청"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        5488,
+        832
+      ],
+      "id": "117d73ed-df74-4c2f-aac2-45d4edb87ac7",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17ae71f8-2db3-4ef4-b00a-652578cf77ee",
+              "name": "approval_status",
+              "value": "APPROVED",
+              "type": "string"
+            },
+            {
+              "id": "3751889b-ca74-4cc1-854a-b1f729b519f6",
+              "name": "negotiation_status",
+              "value": "PENDING_SUPPLIER",
+              "type": "string"
+            },
+            {
+              "id": "407dda02-f99b-46de-a3a6-bcf332f30f8b",
+              "name": "decision_message",
+              "value": "담당자 승인 완료, 공급사 협상 진행",
+              "type": "string"
+            },
+            {
+              "id": "45f13f6b-2db0-49b1-ba67-73ac6de39f2a",
+              "name": "confirmed_cancel_qty",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "c12cab0e-3b3d-419d-825e-83133f3f2194",
+              "name": "confirmed_net_savings",
+              "value": 0,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5712,
+        672
+      ],
+      "id": "fa636df9-49e8-4df6-83e6-cc90f05bcc7d",
+      "name": "협상 승인 결과"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17ae71f8-2db3-4ef4-b00a-652578cf77ee",
+              "name": "approval_status",
+              "value": "REJECTED",
+              "type": "string"
+            },
+            {
+              "id": "3751889b-ca74-4cc1-854a-b1f729b519f6",
+              "name": "negotiation_status",
+              "value": "NOT_PROCEED",
+              "type": "string"
+            },
+            {
+              "id": "407dda02-f99b-46de-a3a6-bcf332f30f8b",
+              "name": "decision_message",
+              "value": "협상 전략 반려, 기존 발주 유지",
+              "type": "string"
+            },
+            {
+              "id": "45f13f6b-2db0-49b1-ba67-73ac6de39f2a",
+              "name": "confirmed_cancel_qty",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "c12cab0e-3b3d-419d-825e-83133f3f2194",
+              "name": "confirmed_net_savings",
+              "value": 0,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5712,
+        864
+      ],
+      "id": "9f439b7a-a6d2-4663-bd51-fa5e91a1c478",
+      "name": "협상 반려 결과"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17ae71f8-2db3-4ef4-b00a-652578cf77ee",
+              "name": "approval_status",
+              "value": "REVISION_REQUESTED",
+              "type": "string"
+            },
+            {
+              "id": "407dda02-f99b-46de-a3a6-bcf332f30f8b",
+              "name": "manager_feedback",
+              "value": "={{ $json['담당자 의견'] }}",
+              "type": "string"
+            },
+            {
+              "id": "3751889b-ca74-4cc1-854a-b1f729b519f6",
+              "name": "negotiation_status",
+              "value": "REVISION_REQUIRED",
+              "type": "string"
+            },
+            {
+              "id": "45f13f6b-2db0-49b1-ba67-73ac6de39f2a",
+              "name": "confirmed_cancel_qty",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "c12cab0e-3b3d-419d-825e-83133f3f2194",
+              "name": "confirmed_net_savings",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "3d2c1784-a197-414a-b931-e62eecc1ec8a",
+              "name": "revision_count",
+              "value": "={{ Number(\n  $('협상 전략 결과 정리').last().json['수정 차수'] ?? 0\n) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5712,
+        1056
+      ],
+      "id": "7d13315d-aa5c-4754-986a-d388a808c18d",
+      "name": "협상 수정 요청 정리"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        5184,
+        1312
+      ],
+      "id": "4da63af6-1b39-4399-9261-591dbdfc9dbd",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REPLACE_ME",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"summary\": \"전체 협상 전략 요약\",\n  \"negotiation_priority\": \"발주별 협상 우선순위\",\n  \"supplier_strategy\": [\n    {\n      \"vendor\": \"공급사 코드\",\n      \"target_orders\": \"대상 발주번호\",\n      \"strategy\": \"공급사별 협상 전략\"\n    }\n  ],\n  \"alternative_plan\": \"협상 실패 시 대안\",\n  \"manager_checklist\": \"구매 담당자 확인 사항\",\n  \"final_recommendation\": \"핵심 실행 권고\",\n  \"revision_summary\": \"담당자 피드백에 따른 변경 사항\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        5440,
+        1312
+      ],
+      "id": "b842aee3-70fe-435d-b323-894cd17a1cc9",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify({\n  negotiation_orders: $('협상 분석 데이터 최적화').first().json.negotiation_orders,\n  previous_strategy: $('협상 전략 결과 정리').last().json,\n  manager_feedback: $json.manager_feedback,\n  revision_count: Number($json.revision_count) + 1\n}) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "이번 요청은 구매 담당자의 피드백을 반영한 협상 전략 재수립이다.\n\n1. 기존 협상 전략과 담당자의 수정 의견을 비교한다.\n2. 담당자의 수정 의견을 우선적으로 반영한다.\n3. 수정된 내용과 수정 이유를 명확히 설명한다.\n4. 기존 데이터의 수량, 금액, 안전 감량 한도를 임의로 변경하지 않는다.\n5. 담당자의 요청이 데이터상 불가능하다면 그 이유와 대안을 제시한다.\n6. 기존 Structured Output Parser의 출력 형식을 유지한다.\n7. 담당자 의견이 없거나 불명확하면 임의로 해석하지 않는다.\n\n[AI 최종 권고 작성 규칙]\n\nfinal_recommendation 항목을 반드시 작성한다.\n\n- 최대 2문장, 150자 이내로 작성한다.\n- 구매 담당자가 가장 먼저 실행해야 할 조치를 제시한다.\n- 협상 우선순위와 핵심 협상 목표를 포함한다.\n- 이미 표시된 수치를 불필요하게 반복하지 않는다.\n- 예상 효과를 확정된 결과처럼 표현하지 않는다.\n- 담당자의 수정 요청이 있다면 최종 권고에도 반영한다.\n\n[구매팀 실무 제안서 작성 기준]\n\n당신은 제조업 구매팀의 발주 조정 및 공급사 협상 담당자입니다.\n구매팀장이 제안서를 검토하고 즉시 의사결정을 내릴 수 있도록 작성하세요.\n\n1. 작성 원칙\n- 현업 구매 담당자가 사용하는 쉽고 명확한 용어를 사용합니다.\n- 추상적인 표현과 불필요한 수식어를 사용하지 않습니다.\n- 하나의 문장에는 하나의 핵심 내용만 작성합니다.\n- 서로 다른 내용은 반드시 줄바꿈으로 구분합니다.\n- 글머리 기호는 화면에서 자동으로 추가하므로 직접 작성하지 않습니다.\n- 이미 제공된 수치와 분석 결과를 임의로 변경하지 않습니다.\n\n2. 공급사별 협상 전략 (supplier_strategy)\n- 공급사별로 내용을 구분합니다.\n- 협상 대상 발주번호를 명시합니다.\n- 감량 목표 수량을 명시합니다.\n- 납기일과 예상 손실금액을 고려하여 협상 순서를 제시합니다.\n- 취소 수수료 및 감량 가능 여부 등 실제 협상 조건을 제시합니다.\n- 공급사별 핵심 내용은 최대 4개 항목으로 작성합니다.\n- 협상 목표와 공급사가 확정한 조건을 구분합니다.\n\n3. 협상 실패 시 대응 (alternative_plan)\n- 협상 실패 시 구매팀이 취해야 할 조치를 작성합니다.\n- 후속 검토가 필요한 부서와 전달할 내용을 명시합니다.\n- 생산량 변경이나 대체부품 사용을 확정된 조치로 표현하지 않습니다.\n- 최대 3개 항목으로 작성합니다.\n\n4. 구매팀 실행 권고 (final_recommendation)\n- 가장 먼저 실행해야 할 업무를 제시합니다.\n- 우선 협상 대상과 그 판단 근거를 명시합니다.\n- 최대 2문장, 150자 이내로 작성합니다.\n- 앞서 제시한 내용을 불필요하게 반복하지 않습니다.\n\n5. 실무 용어 사용 기준\n- 손실 회피액 → 감량 대상 부품 금액\n- 경제적 효익 → 예상 절감액\n- 리스크 완화 → 재고 손실 감소\n- 최적화 전략 → 발주 조정 방안\n- 이해관계자 → 담당 부서 또는 공급사\n\n6. 의사결정 안전 기준\n- 담당자 승인은 공급사 협상 진행에 대한 승인입니다.\n- 공급사 동의 전까지 감량 및 절감액은 확정되지 않습니다.\n- 생산 및 A/S에 부족이 없다고 임의로 단정하지 않습니다.\n- 입력 데이터에 없는 계약 조건이나 공급사 정보를 생성하지 않습니다.\n\n기존 Structured Output Parser의 출력 형식을 반드시 유지하세요.\n기존 작성 규칙과 충돌하는 경우 위 실무 작성 기준을 우선 적용하되,\n수치 검증 및 안전성 관련 규칙은 모두 유지하세요.\n\n[공급사별 협상 전략 출력 규칙]\n\nsupplier_strategy는 문자열이 아닌 배열로 작성합니다.\n\n1. 공급사마다 하나의 객체를 생성합니다.\n2. 서로 다른 공급사의 전략을 하나의 객체에 작성하지 않습니다.\n3. vendor에는 실제 공급사 코드만 입력합니다.\n4. target_orders에는 해당 공급사의 협상 대상 발주번호만 입력합니다.\n5. strategy에는 다음 내용을 개별 항목으로 작성합니다.\n   - 감량 목표 수량\n   - 협상 우선순위 및 판단 근거\n   - 취소 수수료 협상 조건\n   - 납기 및 감량 관련 대응 방안\n\n[작성 제한]\n- 공급사별 최대 4개 전략을 작성합니다.\n- 각 항목은 최대 1문장으로 작성합니다.\n- 글머리 기호와 마크다운을 직접 사용하지 않습니다.\n- 동일한 내용을 반복하지 않습니다.\n- 입력 데이터에 없는 공급사와 발주번호를 생성하지 않습니다.\n- 검증된 감량 가능 수량을 초과하지 않습니다.\n- 협상 목표와 확정된 계약 조건을 구분합니다.\n\n담당자의 수정 요청이 특정 공급사에만 해당하는 경우,\n다른 공급사의 기존 전략은 유지합니다.\n\n수정 요청 이후에도 반드시 동일한 배열 구조를 유지합니다.\n\n기존 supplier_strategy의 문자열 출력 규칙보다\n위 배열 출력 규칙을 우선 적용합니다.\n\n[최종 데이터 형식 규칙]\n\nsupplier_strategy는 공급사별 객체 배열로 작성합니다.\n\n- vendor: 공급사 코드 문자열\n- target_orders: 발주번호를 쉼표로 구분한 문자열\n- strategy: 각 협상 전략을 줄바꿈으로 구분한 문자열\n\ntarget_orders와 strategy는 반드시 문자열로 작성하며,\n내부 배열을 생성하지 않습니다.\n\n이 규칙은 이전 데이터 형식 규칙보다 우선합니다.\n\n[변경 이력 작성 규칙]\n\n담당자의 피드백과 이전 제안서를 비교하여\n실제로 변경된 내용을 revision_summary에 작성합니다.\n\n- 핵심 변경 사항만 최대 4개 작성합니다.\n- 각 항목은 50자 이내로 간결하게 작성합니다.\n- 각 항목은 줄바꿈으로 구분합니다.\n- 변경 전 → 변경 후 형식을 우선 사용합니다.\n- 새롭게 추가된 전략은 추가 사항으로 표시합니다.\n- 변경되지 않은 기존 내용은 생략합니다.\n- 반영할 수 없는 요청은 미반영 사유를 명시합니다.\n- 글머리 기호와 마크다운은 사용하지 않습니다.\n- 협상 목표 변경을 계약 확정으로 표현하지 않습니다.\n- 실제 변경 사항이 없다면 \"변경 사항 없음\"으로 출력합니다.\n\nrevision_summary는 반드시 하나의 문자열로 출력합니다.\n\n[수수료 협상 판단 기준]\n\n- cancel_fee_pct는 원본 데이터의 기준 수수료율이며 변경하지 않습니다.\n- 협상 목표 수수료율은 원본 수수료율과 별개의 협상 조건입니다.\n- 담당자가 요청한 수수료율은 협상 목표로 반영할 수 있습니다.\n- 원본 수수료율과 다르다는 이유만으로 수정 요청을 거부하지 않습니다.\n- 공급사 동의 전까지 협상 목표를 확정 조건으로 표현하지 않습니다.\n- 기존 경제성 계산 결과는 임의로 변경하지 않습니다.\n- 변경 이력은 최초 데이터가 아닌 직전 제안서를 기준으로 작성합니다.\n- 변경되지 않은 유지 사항은 변경 이력에서 제외합니다."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        5232,
+        1040
+      ],
+      "id": "ec4e6cbb-c76d-474a-866d-64bb61008c07",
+      "name": "협상 전략 재수립 agent"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe9a13a9-e2d2-4921-b665-4c49464f2d71",
+              "leftValue": "={{ $('메인에서 호출').isExecuted && !$('메인에서 호출').first().json.interactive }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "ee0b66c7-c17e-48a9-92aa-64275f04b6f2",
+      "name": "메인에서 호출?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3872,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "55e6897a-092e-4ac4-8862-4346a4627d19",
+              "leftValue": "={{ $json.negotiation_count > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "d13fcec5-1aac-463c-9303-1bdb05771354",
+      "name": "협상 대상 있음?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4544,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// [구매 Teams 카드 만들기] 협상 전략 검토 요청 카드 (혼자 실행할 때만)\n// 숫자는 구매 계산(07~10) 값, 문장은 공급사 협상 Agent 결과. 버튼은 다음 노드(Teams)에서 승인 폼 주소로 붙인다.\nconst S = $('협상 전략 결과 정리').last().json;\nconst O = $('협상 분석 데이터 최적화').first().json.negotiation_orders || [];\nconst E = $('10_결과정리.js').first().json;\nconst krw = n => { n = Math.round(n || 0); if (Math.abs(n) < 1e4) return n.toLocaleString() + '원';\n  const e = Math.trunc(n / 1e8), m = Math.round(Math.abs(n % 1e8) / 1e4);\n  return (e ? e + '억 ' : '') + (m ? m.toLocaleString() + '만' : '') + '원'; };\nconst md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '-';\nconst rev = Number(S['수정 차수'] || 0);\nconst net = O.reduce((s, o) => s + Number(o.net_saving || 0), 0);\nconst vendors = [...new Set(O.map(o => o.vendor).filter(Boolean))];\nconst soon = E.params.risk.soonDays;\nconst cancels = E.proposals.filter(x => x.type === 'cancel'), checks = E.proposals.filter(x => x.type === 'check_stock');\nconst urgentCancel = cancels.filter(x => x.dday <= soon);\n\nconst cell = (text, o = {}) => ({ type: 'Column', width: o.w || 'stretch', items: [{ type: 'TextBlock', text: String(text), wrap: true, size: 'Small',\n  weight: o.b ? 'Bolder' : 'Default', color: o.c || 'Default', horizontalAlignment: o.r ? 'Right' : 'Left' }] });\nconst row = (c, head) => ({ type: 'ColumnSet', spacing: 'Small', separator: !head, columns: [\n  cell(c[0], { b: true, w: 2 }), cell(c[1], { b: head, w: 1 }), cell(c[2], { r: true, b: head, w: 2 }),\n  cell(c[3], { r: true, b: true, c: head ? 'Default' : 'Good', w: 2 }), cell(c[4], { b: head, c: c[5] || 'Default', w: 2 }) ] });\n\nconst body = [\n  { type: 'TextBlock', text: `구매 협상 전략 검토 요청${rev ? `  |  ${rev}차 수정안` : ''}  |  ${$now.setZone('Asia/Seoul').toFormat('yyyy-MM-dd')}  |  요청 번호 ${E.run_id}`, size: 'Small', isSubtle: true, wrap: true },\n  { type: 'RichTextBlock', spacing: 'Small', inlines: [\n    { type: 'TextRun', text: '협상 성공 시 예상 순절감  ', size: 'Large', weight: 'Bolder' },\n    { type: 'TextRun', text: krw(net), size: 'Large', weight: 'Bolder', color: 'Good' } ] },\n  { type: 'Container', style: 'emphasis', spacing: 'Medium', items: [\n    row(['발주', '공급사', '감량 목표', '순절감', '납기'], true),\n    ...O.map(o => row([o.po_no, o.vendor || '-', `${Number(o.safe_cancel_qty).toLocaleString()}개`, krw(o.net_saving),\n      `${md(o.due_date)} (D-${o.dday})`, o.dday <= soon ? 'Attention' : 'Default'])) ] },\n  ...(S['AI 최종 권고'] ? [{ type: 'TextBlock', text: '🤖 ' + S['AI 최종 권고'], wrap: true, spacing: 'Medium' }] : []),\n  { type: 'FactSet', spacing: 'Medium', facts: [\n    { title: '협상 대상', value: `취소 불가 발주 ${O.length}건 / 공급사 ${vendors.length}곳` },\n    { title: '그 밖의 구매 조치', value: `취소 ${cancels.length}건 (순절감 ${krw(cancels.reduce((s, x) => s + x.net_saving, 0))})${urgentCancel.length ? ` · 급함 ${urgentCancel.map(x => x.po_no).join(', ')}` : ''} / 실사 요청 ${checks.length}건` },\n    { title: '책임 부서', value: '구매팀 (협력사 담당)' },\n    { title: '기준', value: '취소 수수료 = 주문 수량 × 단가 × 수수료율. 공급사 동의 전까지 절감액은 확정 아님' } ] },\n];\nconst DEFAULT_URL = 'https://YOUR_TEAMS_WEBHOOK_URL';\nconst url = E.params.teams_url || E.params.contacts?.webhooks?.purchase || DEFAULT_URL;   // 혼자 실행: 00 설정 / 메인 경유: 공통 설정 또는 기본 채널\nreturn [{ json: { url, card: { type: 'AdaptiveCard', version: '1.4', body } } }];\n"
+      },
+      "id": "495ff735-3fc1-48e8-b548-b8496d1b557a",
+      "name": "구매 Teams 카드 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5232,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('구매 Teams 카드 만들기').first().json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ type: 'message', attachments: [{ contentType: 'application/vnd.microsoft.card.adaptive', content: Object.assign({}, $json.card, { actions: [{ type: 'Action.OpenUrl', title: '협상 전략 검토 및 승인', url: $execution.resumeFormUrl }] }) }] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "38372b3c-9f1f-4a06-8ff1-2c7bce69eb01",
+      "name": "Teams: 구매 협상 검토 요청",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5456,
+        720
+      ],
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 메인이 넘긴 봉투에 interactive 표시를 붙여 같은 워크플로를 다시 부른다 → 그 실행이 폼 경로(Teams 카드·폼)를 탄다\nreturn [{ json: { ...$('메인에서 호출').first().json, interactive: true } }];"
+      },
+      "id": "4198999d-ecf4-4f80-a32e-6c0ccd372a51",
+      "name": "구매 폼 흐름 입력",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4096,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "1a043424-9887-4247-bdc6-0f3134a501ff",
+      "name": "구매 폼 흐름 시작",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        4320,
+        480
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "구매 워크플로우 시작": {
+      "main": [
+        [
+          {
+            "node": "raw_models",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "raw_production_plan",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "raw_bom",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "raw_inventory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "raw_manifest",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "raw_parts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "raw_open_orders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "00_사용자설정_더미.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_models": {
+      "main": [
+        [
+          {
+            "node": "models",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_production_plan": {
+      "main": [
+        [
+          {
+            "node": "production_plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_bom": {
+      "main": [
+        [
+          {
+            "node": "bom",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_parts": {
+      "main": [
+        [
+          {
+            "node": "parts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_inventory": {
+      "main": [
+        [
+          {
+            "node": "inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_open_orders": {
+      "main": [
+        [
+          {
+            "node": "open_orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "raw_manifest": {
+      "main": [
+        [
+          {
+            "node": "manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "01_입력정리.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "models": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "production_plan": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "bom": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "parts": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "inventory": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "open_orders": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "manifest": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "00_사용자설정_더미.js": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "01_입력정리.js": {
+      "main": [
+        [
+          {
+            "node": "02_데이터점검.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05_잔여손실.js": {
+      "main": [
+        [
+          {
+            "node": "06_인사이트_여유율.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06_인사이트_여유율.js": {
+      "main": [
+        [
+          {
+            "node": "07_취소경제성.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07_취소경제성.js": {
+      "main": [
+        [
+          {
+            "node": "08_인사이트_결품방지.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08_인사이트_결품방지.js": {
+      "main": [
+        [
+          {
+            "node": "09_위험등급.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09_위험등급.js": {
+      "main": [
+        [
+          {
+            "node": "10_결과정리.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02_데이터점검.js": {
+      "main": [
+        [
+          {
+            "node": "04_단종소요량.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04_단종소요량.js": {
+      "main": [
+        [
+          {
+            "node": "03_인사이트_실사신뢰도.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03_인사이트_실사신뢰도.js": {
+      "main": [
+        [
+          {
+            "node": "05_잔여손실.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "메인에서 호출": {
+      "main": [
+        [
+          {
+            "node": "06_인사이트_여유율.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10_결과정리.js": {
+      "main": [
+        [
+          {
+            "node": "메인에서 호출?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "협상 분석 데이터 최적화": {
+      "main": [
+        [
+          {
+            "node": "협상 대상 있음?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "공급사 협상 Agent": {
+      "main": [
+        [
+          {
+            "node": "협상 전략 결과 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "공급사 협상 Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "협상 경제성 시뮬레이션": {
+      "ai_tool": [
+        [
+          {
+            "node": "공급사 협상 Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "공급사 협상 Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "협상 전략 결과 정리": {
+      "main": [
+        [
+          {
+            "node": "구매 Teams 카드 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "협상 승인 결과",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "협상 반려 결과",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "협상 수정 요청 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "협상 수정 요청 정리": {
+      "main": [
+        [
+          {
+            "node": "협상 전략 재수립 agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "협상 전략 재수립 agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "협상 전략 재수립 agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "협상 전략 재수립 agent": {
+      "main": [
+        [
+          {
+            "node": "협상 전략 결과 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "메인에서 호출?": {
+      "main": [
+        [
+          {
+            "node": "구매 폼 흐름 입력",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "협상 분석 데이터 최적화",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "협상 대상 있음?": {
+      "main": [
+        [
+          {
+            "node": "공급사 협상 Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "구매 Teams 카드 만들기": {
+      "main": [
+        [
+          {
+            "node": "Teams: 구매 협상 검토 요청",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Teams: 구매 협상 검토 요청": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "구매 폼 흐름 입력": {
+      "main": [
+        [
+          {
+            "node": "구매 폼 흐름 시작",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "구매 폼 흐름 시작": {
+      "main": [
+        [
+          {
+            "node": "11_결과반환.js",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

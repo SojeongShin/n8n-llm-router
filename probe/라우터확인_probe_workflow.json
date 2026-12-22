@@ -1,0 +1,230 @@
+{
+  "name": "라우터 확인 (probe)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4dd1baf5-3b88-4a3d-a73b-cb40fa644cda",
+      "name": "시험 실행",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 가짜 시험 입력 (실제 데이터 아님). 라우터 확인용.\nreturn [{ json: {\n  anomalies: \"- [차단 → 자동 보류] 재고 수량 이상: P-TEST1 — 재고 수량 '-5' (담당: 자재창고)\",\n  negotiation_orders: [\n    { po_no: 'PO-TEST', vendor: 'V-TEST', part_no: 'P-TEST1', order_qty: 100, safe_cancel_qty: 40, max_candidate_qty: 40, unit_price: 1000, cancel_fee_pct: 5 }\n  ]\n} }];"
+      },
+      "id": "8b96f5fa-daf2-42b4-bbff-0053575e5486",
+      "name": "가짜 입력",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "=입력 이상치를 담당자 확인 요청으로 바꾼다. 입력의 숫자만 쓴다.\n\n{{ $json.anomalies }}"
+      },
+      "id": "23462938-1e3b-4b81-b926-f41fc0299dde",
+      "name": "A. 체인 (도구 없음)",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        480,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "610d00a6-efbc-4a50-98c0-2693502655e3",
+      "name": "A · Gemini (라우터)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REPLACE_ME",
+          "name": "Gemini via router (시험)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"requests\": [\n    {\n      \"target\": \"P-TEST1\",\n      \"issue\": \"문제\",\n      \"owner\": \"자재창고\",\n      \"action\": \"할 일\"\n    }\n  ],\n  \"summary\": \"한 문장\"\n}"
+      },
+      "id": "6b24db8e-5fbd-4be4-b947-e1c6ba9eff72",
+      "name": "A · 형식",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        600,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "={{ JSON.stringify($json.negotiation_orders) }}",
+        "options": {
+          "systemMessage": "당신은 구매 협상 보조 에이전트다. 필요하면 도구로 경제성을 계산하고, 입력 숫자만 쓴다."
+        }
+      },
+      "id": "01224022-294f-401a-994f-fc41cb34d491",
+      "name": "B. 에이전트 (도구 있음)",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        480,
+        520
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "035243b9-b9df-4852-a3d2-5e4bac67270a",
+      "name": "B · Gemini (라우터)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        720
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REPLACE_ME",
+          "name": "Gemini via router (시험)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "감량 경제성을 계산한다. 입력은 po_no와 cancel_qty를 담은 JSON 문자열.",
+        "jsCode": "// 시험용 도구: 감량 수량 × 단가 (가짜 데이터)\nconst input = typeof query === 'string' ? JSON.parse(query) : query;\nconst qty = Number(input.cancel_qty) || 0;\nreturn JSON.stringify({ po_no: input.po_no, cancel_qty: qty, avoided_loss: qty * 1000 });"
+      },
+      "id": "5bf9faa0-28b0-472a-994c-67640df0d1a1",
+      "name": "B · 계산 도구",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"summary\": \"요약\",\n  \"supplier_strategy\": [\n    {\n      \"vendor\": \"V-TEST\",\n      \"target_orders\": \"PO-TEST\",\n      \"strategy\": \"전략\"\n    }\n  ]\n}"
+      },
+      "id": "9f671d24-fbbf-49be-9778-bc7379f7445e",
+      "name": "B · 형식",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        720,
+        720
+      ]
+    }
+  ],
+  "connections": {
+    "시험 실행": {
+      "main": [
+        [
+          {
+            "node": "가짜 입력",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "가짜 입력": {
+      "main": [
+        [
+          {
+            "node": "A. 체인 (도구 없음)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "B. 에이전트 (도구 있음)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A · Gemini (라우터)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "A. 체인 (도구 없음)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A · 형식": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "A. 체인 (도구 없음)",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "B · Gemini (라우터)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "B. 에이전트 (도구 있음)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "B · 계산 도구": {
+      "ai_tool": [
+        [
+          {
+            "node": "B. 에이전트 (도구 있음)",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "B · 형식": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "B. 에이전트 (도구 있음)",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}

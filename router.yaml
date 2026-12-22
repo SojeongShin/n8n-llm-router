@@ -1,0 +1,33 @@
+# LLM 라우터 설정. 이 파일을 고치면 라우터가 다음 요청 때 다시 읽는다 (재시작 필요 없음).
+# 모델 변경 = 아래 tasks의 model 한 줄 수정. n8n 쪽은 손대지 않는다.
+
+server:
+  host: 127.0.0.1   # Docker의 n8n은 host.docker.internal:8000 으로 접속
+  port: 8000
+
+upstream:
+  base_url: https://generativelanguage.googleapis.com
+  timeout_sec: 120
+
+# 별칭 → 실제 모델 ID, 가격, 지원 기능
+# price_per_1m: 100만 토큰당 USD. 공식 가격표를 확인한 뒤 채운다 (비어 있으면 비용은 기록하지 않음).
+models:
+  flash-lite:
+    id: gemini-3.5-flash-lite
+    price_per_1m: {input: null, output: null}
+    supports: [tools, json_schema]
+  flash:
+    id: gemini-3-flash-preview
+    price_per_1m: {input: null, output: null}
+    supports: [tools, json_schema]
+
+# 작업 → 쓸 모델. 어떤 키가 어떤 작업인지는 keys.local.yaml 에서 정한다.
+tasks:
+  default:
+    model: flash-lite
+  supplier_strategy:   # 구매 서브 · 공급사 협상 Agent (초안)
+    model: flash-lite
+  supplier_revise:     # 구매 서브 · 협상 전략 재수립 agent (담당자 수정 요청)
+    model: flash-lite
+  probe:               # 라우터 확인 (probe) 워크플로
+    model: flash-lite
