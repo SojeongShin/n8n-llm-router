@@ -38,6 +38,20 @@ n8n은 구조화 출력을 노드 종류에 따라 다르게 요청합니다. �
 
 한 에이전트 실행의 여러 호출(도구 왕복)은 첫 메시지와 시스템 프롬프트의 해시(`conversation_id`)로 묶습니다.
 
+## 이름 규칙
+
+작업 하나에 id 하나(`purchase-negotiation`)를 정하고, 모든 곳에서 같은 이름을 씁니다.
+
+| 위치 | 규칙 | 예 |
+|---|---|---|
+| n8n 에이전트 노드 | `<Title> Agent` | Purchase Negotiation Agent |
+| n8n 모델 노드 | `<Title> Model` | Purchase Negotiation Model |
+| n8n credential | `Router - <Title>` | Router - Purchase Negotiation |
+| 라우터 키 | `rk-<id>-<random>` | rk-purchase-negotiation-… |
+| 라우터 클라이언트·작업 (`keys.local.yaml`, `router.yaml`) | `<id>` | purchase-negotiation |
+
+Gemini API 키는 라우터만 하나 가집니다 (Google AI Studio 키 이름 `n8n-llm-router`).
+
 ## 실행
 
 ```bash
@@ -62,7 +76,7 @@ n8n을 Docker로 실행한다면, Gemini credential의 Host를 `http://host.dock
 | `router.py` | 라우터 (표준 라이브러리 + PyYAML) |
 | `router.yaml` | 모델 별칭과 작업별 모델 |
 | `probe/probe_server.py` | n8n이 보내는 요청을 그대로 기록하는 확인 서버 (가짜 Gemini 응답) |
-| `probe/라우터확인_probe_workflow.json` | 체인과 에이전트 두 모양으로 요청을 보내는 n8n 시험 워크플로 |
+| `probe/router_probe_workflow.json` | 체인과 에이전트 두 모양으로 요청을 보내는 n8n 시험 워크플로 |
 | `n8n/purchase_subflow.public.json` | 라우터를 붙일 구매 서브플로우 (웹훅 주소·시트 ID·credential ID를 지운 사본) |
 
 ## 진행 상황

@@ -37,9 +37,9 @@ models:
 tasks:
   default:
     model: flash-lite
-  supplier_strategy:   # 구매 서브 · 공급사 협상 Agent (초안)
+  purchase-negotiation:   # n8n 노드 "Purchase Negotiation Agent" (공급사 협상 초안)
     model: flash-lite
-  supplier_revise:     # 구매 서브 · 협상 전략 재수립 agent (담당자 수정 요청)
+  purchase-revision:      # n8n 노드 "Purchase Revision Agent" (담당자 수정 요청 후 재수립)
     model: flash-lite
-  probe:               # 라우터 확인 (probe) 워크플로
+  probe:                  # n8n 워크플로 "Router Probe"
     model: flash-lite

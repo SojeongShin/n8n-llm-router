@@ -1,12 +1,13 @@
-# 라우터 키 → 클라이언트. keys.local.yaml 로 복사해서 키를 바꿔 쓴다 (깃에 올리지 않음).
+# keys.local.yaml 로 복사해서 CHANGE_ME를 임의의 값으로 바꾼다 (깃에 올리지 않음).
+# 라우터 키 → 클라이언트. 이름 규칙: 키 rk-<id>-..., 클라이언트·작업 <id>, n8n credential "Router - <Title>".
 # 키를 끄려면 disabled: true. 고치면 다음 요청 때 반영된다.
 keys:
-  "rk-purchase-strategy-CHANGE_ME":
-    name: 구매서브-공급사협상
-    task: supplier_strategy
-  "rk-purchase-revise-CHANGE_ME":
-    name: 구매서브-재수립
-    task: supplier_revise
-  "probe-test-1234":
-    name: 라우터확인-probe
+  "rk-purchase-negotiation-CHANGE_ME":
+    name: purchase-negotiation
+    task: purchase-negotiation
+  "rk-purchase-revision-CHANGE_ME":
+    name: purchase-revision
+    task: purchase-revision
+  "rk-probe-CHANGE_ME":
+    name: probe
     task: probe
