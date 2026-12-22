@@ -233,31 +233,54 @@ def read_logs(limit=2000):
     return out
 
 
-def stats(window_min=None):
+TOKEN_FIELDS = ("prompt_tokens", "output_tokens", "thought_tokens", "cached_tokens", "total_tokens")
+GROUP_FIELDS = {
+    "client": lambda r: r.get("client"),
+    "task": lambda r: r.get("task"),
+    "model": lambda r: r.get("routed_model"),
+    "conversation": lambda r: r.get("conversation_id"),  # 한 에이전트 실행 (도구 왕복 포함)
+    "day": lambda r: (r.get("ts") or "")[:10],
+}
+
+
+def stats(window_min=None, by=("client", "task", "model")):
+    """by: client, task, model, conversation, day 중 골라 쉼표로 묶는다."""
     rows = read_logs()
     if window_min:
         cutoff = time.time() - window_min * 60
         rows = [r for r in rows if r.get("ts_epoch", 0) >= cutoff]
-    agg = defaultdict(lambda: {"calls": 0, "errors": 0, "format_fail": 0, "latency_ms": [], "tokens": 0, "cost_usd": 0.0})
+    by = [b for b in by if b in GROUP_FIELDS] or ["client", "task", "model"]
+
+    def new():
+        return {"calls": 0, "errors": 0, "format_fail": 0, "latency_ms": [],
+                **{f: 0 for f in TOKEN_FIELDS}, "cost_usd": 0.0, "cost_known": True}
+
+    agg = defaultdict(new)
+    total = new()
     for r in rows:
-        k = f"{r.get('client')} | {r.get('task')} | {r.get('routed_model')}"
-        a = agg[k]
-        a["calls"] += 1
-        a["errors"] += 1 if r.get("error") else 0
-        a["format_fail"] += 1 if r.get("format_ok") is False else 0
-        if r.get("latency_ms") is not None:
-            a["latency_ms"].append(r["latency_ms"])
-        a["tokens"] += r.get("total_tokens") or 0
-        a["cost_usd"] += r.get("cost_usd") or 0
-    out = {}
-    for k, a in agg.items():
+        k = " | ".join(str(GROUP_FIELDS[b](r)) for b in by)
+        for a in (agg[k], total):
+            a["calls"] += 1
+            a["errors"] += 1 if r.get("error") else 0
+            a["format_fail"] += 1 if r.get("format_ok") is False else 0
+            if r.get("latency_ms") is not None:
+                a["latency_ms"].append(r["latency_ms"])
+            for f in TOKEN_FIELDS:
+                a[f] += r.get(f) or 0  # 비어 있으면 0 (예: 생각 토큰이 없는 응답)
+            if r.get("status") == 200 and r.get("cost_usd") is None:
+                a["cost_known"] = False  # 가격이 없는 모델이 섞이면 비용 합계는 믿을 수 없음
+            a["cost_usd"] += r.get("cost_usd") or 0
+
+    def finish(a):
         lat = sorted(a.pop("latency_ms"))
         a["p50_ms"] = lat[len(lat) // 2] if lat else None
         a["p95_ms"] = lat[min(len(lat) - 1, int(len(lat) * 0.95))] if lat else None
-        a["error_rate"] = round(a["errors"] / a["calls"], 3)
-        a["cost_usd"] = round(a["cost_usd"], 6)
-        out[k] = a
-    return {"window_min": window_min, "rows": len(rows), "by_client_task_model": out}
+        a["error_rate"] = round(a["errors"] / a["calls"], 3) if a["calls"] else None
+        a["cost_usd"] = round(a["cost_usd"], 6) if a.pop("cost_known") else None
+        return a
+
+    return {"window_min": window_min, "group_by": by, "rows": len(rows),
+            "total": finish(total), "groups": {k: finish(a) for k, a in agg.items()}}
 
 
 # ---------------------------------------------------------------- HTTP
@@ -291,7 +314,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/stats":
             q = dict(p.split("=", 1) for p in self.path.split("?", 1)[1].split("&") if "=" in p) if "?" in self.path else {}
             w = float(q["window_min"]) if "window_min" in q else None
-            return self._send(200, stats(w))
+            by = q["by"].split(",") if q.get("by") else ("client", "task", "model")
+            return self._send(200, stats(w, by))
         if path.endswith("/models"):
             models = [{"name": f"models/{m.get('id', a)}", "supportedGenerationMethods": ["generateContent"]}
                       for a, m in (SETTINGS.config.get("models") or {}).items()]

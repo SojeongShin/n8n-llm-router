@@ -53,7 +53,7 @@ n8n을 Docker로 실행한다면, Gemini credential의 Host를 `http://host.dock
 |---|---|
 | `POST /v1beta/models/{model}:generateContent` | Gemini로 전달 |
 | `GET /healthz` | 상태 |
-| `GET /stats?window_min=10` | 클라이언트·작업·모델별 호출 수, 에러율, 형식 실패 수, 지연 p50/p95, 토큰 |
+| `GET /stats?window_min=10&by=task,model` | 호출 수, 에러율, 형식 실패 수, 지연 p50/p95, 토큰(입력·출력·생각·캐시·합계), 비용. `by`는 `client`, `task`, `model`, `conversation`(한 에이전트 실행), `day` 중에서 골라 묶음 |
 
 ## 파일
 
